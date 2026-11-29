@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verben-Trainer</title>
+<meta name="description" content="Exersează verbele germane pentru clubul de robotică">
+<meta name="theme-color" content="#0e7490">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Verben">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#f8fafb; --text:#18212f; --muted:#5b6576; --line:#dfe4ea;
+  --primary:#0e7490; --primary-ink:#ffffff; --primary-soft:#e1f1f5;
+  --ok:#157a3c; --ok-soft:#e6f5ec; --bad:#b42318; --bad-soft:#fdecea; --warn:#8a5a00; --warn-soft:#fdf5df;
+  --accent:#f2b705; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141a; --surface:#18202a; --surface2:#1d2631; --text:#e7ebf0; --muted:#9aa5b4; --line:#2b3644;
+    --primary:#2aa7c4; --primary-ink:#06222b; --primary-soft:#14323d;
+    --ok:#56c97f; --ok-soft:#14301f; --bad:#ff8a80; --bad-soft:#3a1a18; --warn:#f3c24f; --warn-soft:#3a2e10;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f141a; --surface:#18202a; --surface2:#1d2631; --text:#e7ebf0; --muted:#9aa5b4; --line:#2b3644;
+  --primary:#2aa7c4; --primary-ink:#06222b; --primary-soft:#14323d;
+  --ok:#56c97f; --ok-soft:#14301f; --bad:#ff8a80; --bad-soft:#3a1a18; --warn:#f3c24f; --warn-soft:#3a2e10;
+  --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.top-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.05rem}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--primary);color:var(--primary-ink);display:grid;place-items:center;font-weight:800;font-size:1rem}
+.brand small{font-weight:500;color:var(--muted);font-size:.8rem}
+.install{margin-left:auto;border:1px solid var(--primary);background:transparent;color:var(--primary);border-radius:10px;padding:5px 10px;font-size:.85rem;font-weight:600}
+.tabs{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;margin-left:auto}
+.install:not([hidden]) + .tabs{margin-left:0}
+.tabs button{border:0;background:transparent;padding:7px 13px;border-radius:9px;font-size:.92rem;color:var(--muted);font-weight:600}
+.tabs button.on{background:var(--primary);color:var(--primary-ink)}
+@media (max-width:560px){.tabs{width:100%;margin-left:0}.tabs button{flex:1}}
+main{max-width:760px;margin:0 auto;padding:14px 16px 48px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+.panel>summary{list-style:none;padding:11px 14px;cursor:pointer;display:flex;gap:8px;align-items:center;font-weight:600;font-size:.95rem}
+.panel>summary::-webkit-details-marker{display:none}
+.panel>summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .15s}
+.panel[open]>summary::after{transform:rotate(180deg)}
+.panel .sumtxt{font-weight:500;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.fbody{padding:0 14px 14px}
+.flabel{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:6px 0 6px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:5px 11px;font-size:.88rem}
+.chip.on{background:var(--primary);border-color:var(--primary);color:var(--primary-ink);font-weight:600}
+.session{display:flex;gap:14px;font-size:.88rem;color:var(--muted);margin:0 4px 10px;flex-wrap:wrap}
+.session b{color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}
+.qtype{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--primary)}
+.tag{font-size:.75rem;background:var(--primary-soft);color:var(--text);border-radius:6px;padding:1px 7px}
+.instr{color:var(--muted);font-size:.9rem;margin:0 0 8px}
+.sent{font-size:1.25rem;line-height:2.1;margin:4px 0 6px;word-wrap:break-word}
+.gap{border:0;border-bottom:2px solid var(--primary);background:var(--primary-soft);border-radius:6px 6px 0 0;padding:1px 6px;font-size:1.1rem;min-width:4ch;max-width:100%;outline:none;text-align:center}
+.gap:focus{box-shadow:0 0 0 2px var(--primary)}
+.gap.ok{border-color:var(--ok);background:var(--ok-soft)}
+.gap.bad{border-color:var(--bad);background:var(--bad-soft)}
+.gap.warn{border-color:var(--warn);background:var(--warn-soft)}
+.hint{font-size:.92rem;color:var(--muted);margin-top:2px}
+.hint b{color:var(--text);font-weight:600}
+.ro-toggle{border:0;background:none;color:var(--primary);padding:4px 0;font-size:.88rem;font-weight:600}
+.ro{font-size:.95rem;color:var(--muted);font-style:italic}
+.full{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:1.08rem;background:var(--surface2);outline:none;margin-top:6px}
+.full:focus{border-color:var(--primary)}
+.full.ok{border-color:var(--ok);background:var(--ok-soft)}
+.full.bad{border-color:var(--bad);background:var(--bad-soft)}
+.full.warn{border-color:var(--warn);background:var(--warn-soft)}
+.conj{text-align:center;padding:6px 0 4px}
+.cverb{font-size:1.6rem;font-weight:700}
+.cro{color:var(--muted);font-size:.92rem}
+.cmeta{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pill{border-radius:999px;padding:4px 12px;font-weight:700;font-size:.95rem;background:var(--primary-soft)}
+.pill.t{background:var(--surface2);border:1px solid var(--line)}
+.srcbox{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:1.12rem}
+.task{display:inline-block;margin:10px 0 2px;font-weight:700;color:var(--primary)}
+.situ{font-size:1.12rem;font-weight:600;margin:2px 0 4px}
+.uml{display:flex;gap:8px;margin-top:12px}
+.uml button{flex:0 0 auto;width:46px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);font-size:1.15rem;font-weight:600}
+.uml button:active{background:var(--primary-soft)}
+.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{border-radius:12px;padding:11px 18px;font-weight:700;border:1.5px solid var(--primary);background:var(--primary);color:var(--primary-ink);font-size:1rem}
+.btn.sec{background:transparent;color:var(--primary)}
+.btn.ghost{border-color:var(--line);background:transparent;color:var(--muted);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.grow{flex:1}
+.choices{display:flex;gap:10px;margin-top:12px}
+.choice{flex:1;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);padding:14px;font-size:1.15rem;font-weight:700}
+.choice.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.choice.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.slot{display:inline-block;min-width:3.5ch;border-bottom:2px solid var(--primary);text-align:center;font-weight:700}
+.ord-ans{min-height:54px;border:1.5px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.ord-ans.ok{border-color:var(--ok);border-style:solid;background:var(--ok-soft)}
+.ord-ans.bad{border-color:var(--bad);border-style:solid;background:var(--bad-soft)}
+.ord-pool{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:40px}
+.tok{border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:7px 11px;font-size:1.05rem}
+.ord-ans .tok{background:var(--primary-soft);border-color:transparent}
+.punct{font-size:1.2rem;color:var(--muted)}
+.fb{margin-top:16px;border-radius:12px;padding:12px 14px;border:1px solid var(--line);background:var(--surface2)}
+.fb.ok{border-color:color-mix(in srgb,var(--ok) 40%,transparent);background:var(--ok-soft)}
+.fb.bad{border-color:color-mix(in srgb,var(--bad) 40%,transparent);background:var(--bad-soft)}
+.verdict{font-weight:800;font-size:1.1rem;margin-bottom:4px}
+.fb.ok .verdict{color:var(--ok)} .fb.bad .verdict{color:var(--bad)}
+.fb p{margin:4px 0}
+.fb mark{background:color-mix(in srgb,var(--accent) 40%,transparent);color:inherit;border-radius:4px;padding:0 3px;font-weight:700}
+.warnline{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:6px 9px;margin:6px 0;font-size:.93rem;font-weight:600}
+.yours s{color:var(--bad)}
+.why{margin-top:8px;font-size:.92rem}
+.why summary{cursor:pointer;font-weight:700;color:var(--primary)}
+.why .rule{color:var(--muted)}
+.why div{margin-top:6px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+/* reference */
+.search{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);outline:none}
+.search:focus{border-color:var(--primary)}
+.vlist{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px;max-height:220px;overflow:auto;padding:2px}
+.vdetail{scroll-margin-top:130px}
+.vdetail h2{margin:0;font-size:1.5rem}
+.vdetail .sub{color:var(--muted);margin-bottom:6px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.badge{font-size:.75rem;border-radius:6px;padding:2px 8px;background:var(--primary-soft);font-weight:600}
+.badge.w{background:var(--warn-soft);color:var(--warn)}
+.note{font-size:.92rem;background:var(--surface2);border-left:3px solid var(--accent);padding:7px 10px;border-radius:0 8px 8px 0;margin:6px 0 12px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tblock{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.tblock h3{margin:0;font-size:.85rem;padding:7px 10px;background:var(--surface2);border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em}
+.tblock table{width:100%;border-collapse:collapse;font-size:.94rem}
+.tblock td{padding:5px 10px;border-top:1px solid var(--line)}
+.tblock tr:first-child td{border-top:0}
+.tblock td:first-child{color:var(--muted);width:38%;white-space:nowrap;font-size:.85rem}
+.tblock td.f{cursor:pointer;font-weight:600}
+.tblock td.f:hover{color:var(--primary)}
+.speakhint{font-size:.82rem;color:var(--muted);margin-top:8px}
+/* stats */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:1.4rem}
+.kpi span{font-size:.8rem;color:var(--muted)}
+.worst{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 12px;font-weight:600;margin-bottom:14px}
+.srow{display:grid;grid-template-columns:110px 1fr 74px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:.93rem}
+.srow:first-of-type{border-top:0}
+.bar{height:10px;border-radius:6px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.bar i.mid{background:var(--accent)} .bar i.low{background:var(--bad)}
+.srow .n{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.srow button{border:0;background:none;color:var(--primary);font-weight:700;padding:0;text-align:left}
+.sect{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.sect h3{margin:0 0 6px;font-size:1rem}
+.muted{color:var(--muted)}
+.foot{max-width:760px;margin:0 auto;padding:0 16px 30px;font-size:.82rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><span class="logo">Ä</span><span>Verben-Trainer <small>Brickids</small></span></div>
+    <button class="install" id="installBtn" hidden>⬇ Instalează</button>
+    <nav class="tabs" id="tabs">
+      <button data-tab="ex" class="on">Exersează</button>
+      <button data-tab="ref">Verbe</button>
+      <button data-tab="st">Statistici</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="tab-ex">
+    <details class="panel" id="filters">
+      <summary>Filtre <span class="sumtxt" id="filterSum"></span></summary>
+      <div class="fbody">
+        <div class="flabel">Categorie</div>
+        <div class="chips" id="catChips"></div>
+        <div class="flabel" style="margin-top:12px">Tip de exercițiu</div>
+        <div class="chips" id="typeChips"></div>
+      </div>
+    </details>
+    <div class="session" id="session"></div>
+    <article class="card" id="card"></article>
+  </section>
+
+  <section id="tab-ref" hidden>
+    <input class="search" id="refSearch" type="search" placeholder="Caută verb (germană sau română)…" autocomplete="off">
+    <div class="vlist" id="vlist"></div>
+    <div class="card vdetail" id="vdetail"></div>
+  </section>
+
+  <section id="tab-st" hidden>
+    <div id="stats"></div>
+  </section>
+</main>
+<footer class="foot" id="foot"></footer>
+
+<script>
+/* =====================================================================
+   DATE — editează aici ca să adaugi verbe sau propoziții.
+
+   VERBE: cheia = infinitivul (verbele reflexive: "sich setzen").
+     ro    traducerea
+     pr    Präsens, 6 forme separate prin spațiu: ich du er wir ihr sie/Sie
+     pt    Präteritum, la fel (null dacă nu există)
+     pp    Partizip II (null dacă nu există)
+     aux   "haben" sau "sein" pentru Perfekt
+     imp   [du, ihr, Sie] fără prefix și fără pronume reflexiv (null = fără imperativ)
+     sep   prefixul separabil ("auf" pentru aufräumen) — se adaugă automat la final
+     refl  1 = reflexiv (mich/dich/sich… se adaugă automat)
+     irr   1 = schimbă vocala / e neregulat la du, er
+     modal 1 = verb modal
+     ptf   1 = apare în exercițiile de Präteritum (war, hatte, konnte…)
+     only3 1 = se exersează doar la persoana a 3-a (funktionieren…)
+     n     notă scurtă afișată la explicații
+     Variante acceptate: separate prin "/" (ex. "Bau/Baue" — prima e cea afișată).
+
+   EXERCIȚII (t = tip):
+     "f" completare: s = propoziție cu goluri {răspuns|variantă}, h = "verb|persoană|timp"
+          persoane: ich du er wir ihr sie Sie ; timpuri: praes praet perf imp
+     "a" haben/sein: s cu {răspuns}, o = cele două opțiuni
+     "o" ordinea cuvintelor: s = propoziția corectă; "_" leagă cuvintele într-o singură piesă
+     "t" transformare: q = propoziția inițială, k = sarcina, a = [răspunsuri acceptate]
+     "s" situație: q = situația în română, a = [modele], m = verbul verificat (cuvinte în ordine;
+          mai multe variante posibile)
+     c = categorii (ihr sie irreg imp perfekt praet futur sep modal), ro = traducere, e = notă opțională
+   ===================================================================== */
+const DATA = {
+verbs: {
+  "bauen":{ro:"a construi",pr:"baue baust baut bauen baut bauen",pt:"baute bautest baute bauten bautet bauten",pp:"gebaut",aux:"haben",imp:["Bau/Baue","Baut","Bauen Sie"]},
+  "programmieren":{ro:"a programa",pr:"programmiere programmierst programmiert programmieren programmiert programmieren",pt:"programmierte programmiertest programmierte programmierten programmiertet programmierten",pp:"programmiert",aux:"haben",imp:["Programmier/Programmiere","Programmiert","Programmieren Sie"],n:"Verb în -ieren: participiu fără ge- (programmiert)."},
+  "testen":{ro:"a testa",pr:"teste testest testet testen testet testen",pt:"testete testetest testete testeten testetet testeten",pp:"getestet",aux:"haben",imp:["Teste/Test","Testet","Testen Sie"],n:"Rădăcină în -t: se adaugă -e- (du testest, er testet)."},
+  "ausprobieren":{ro:"a încerca",sep:"aus",pr:"probiere probierst probiert probieren probiert probieren",pt:"probierte probiertest probierte probierten probiertet probierten",pp:"ausprobiert",aux:"haben",imp:["Probier/Probiere","Probiert","Probieren Sie"],n:"Separabil + -ieren: participiu fără ge- (ausprobiert)."},
+  "anfangen":{ro:"a începe",sep:"an",irr:1,pr:"fange fängst fängt fangen fangt fangen",pt:"fing fingst fing fingen fingt fingen",pp:"angefangen",aux:"haben",imp:["Fang/Fange","Fangt","Fangen Sie"],n:"a → ä doar la du/er (fängst, fängt); ihr fangt e fără umlaut."},
+  "aufhören":{ro:"a se opri, a înceta",sep:"auf",pr:"höre hörst hört hören hört hören",pt:"hörte hörtest hörte hörten hörtet hörten",pp:"aufgehört",aux:"haben",imp:["Hör/Höre","Hört","Hören Sie"]},
+  "aufräumen":{ro:"a strânge, a face ordine",sep:"auf",pr:"räume räumst räumt räumen räumt räumen",pt:"räumte räumtest räumte räumten räumtet räumten",pp:"aufgeräumt",aux:"haben",imp:["Räum/Räume","Räumt","Räumen Sie"]},
+  "zeigen":{ro:"a arăta",pr:"zeige zeigst zeigt zeigen zeigt zeigen",pt:"zeigte zeigtest zeigte zeigten zeigtet zeigten",pp:"gezeigt",aux:"haben",imp:["Zeig/Zeige","Zeigt","Zeigen Sie"]},
+  "helfen":{ro:"a ajuta (+ dativ)",irr:1,pr:"helfe hilfst hilft helfen helft helfen",pt:"half halfst half halfen halft halfen",pp:"geholfen",aux:"haben",imp:["Hilf","Helft","Helfen Sie"],n:"e → i la du/er și la imperativ du (Hilf!). Cere dativ: Ich helfe dir."},
+  "erklären":{ro:"a explica",pr:"erkläre erklärst erklärt erklären erklärt erklären",pt:"erklärte erklärtest erklärte erklärten erklärtet erklärten",pp:"erklärt",aux:"haben",imp:["Erklär/Erkläre","Erklärt","Erklären Sie"],n:"Prefix inseparabil er-: participiu fără ge- (erklärt)."},
+  "geben":{ro:"a da",irr:1,ptf:1,pr:"gebe gibst gibt geben gebt geben",pt:"gab gabst gab gaben gabt gaben",pp:"gegeben",aux:"haben",imp:["Gib","Gebt","Geben Sie"],n:"e → i la du/er și la imperativ du (Gib!). es gibt = există; es gab = a fost/au fost."},
+  "nehmen":{ro:"a lua",irr:1,pr:"nehme nimmst nimmt nehmen nehmt nehmen",pt:"nahm nahmst nahm nahmen nahmt nahmen",pp:"genommen",aux:"haben",imp:["Nimm","Nehmt","Nehmen Sie"],n:"e → i + dublu m la du/er (nimmst, nimmt) și la imperativ du (Nimm!)."},
+  "sehen":{ro:"a vedea",irr:1,pr:"sehe siehst sieht sehen seht sehen",pt:"sah sahst sah sahen saht sahen",pp:"gesehen",aux:"haben",imp:["Sieh/Siehe","Seht","Sehen Sie"],n:"e → ie la du/er (siehst, sieht) și la imperativ du (Sieh!)."},
+  "schauen":{ro:"a se uita",pr:"schaue schaust schaut schauen schaut schauen",pt:"schaute schautest schaute schauten schautet schauten",pp:"geschaut",aux:"haben",imp:["Schau/Schaue","Schaut","Schauen Sie"]},
+  "lesen":{ro:"a citi",irr:1,pr:"lese liest liest lesen lest lesen",pt:"las lasest/last las lasen last lasen",pp:"gelesen",aux:"haben",imp:["Lies","Lest","Lesen Sie"],n:"e → ie la du/er (du liest = er liest) și la imperativ du (Lies!)."},
+  "drehen":{ro:"a roti, a învârti",pr:"drehe drehst dreht drehen dreht drehen",pt:"drehte drehtest drehte drehten drehtet drehten",pp:"gedreht",aux:"haben",imp:["Dreh/Drehe","Dreht","Drehen Sie"]},
+  "drücken":{ro:"a apăsa",pr:"drücke drückst drückt drücken drückt drücken",pt:"drückte drücktest drückte drückten drücktet drückten",pp:"gedrückt",aux:"haben",imp:["Drück/Drücke","Drückt","Drücken Sie"]},
+  "verbinden":{ro:"a conecta, a lega",pr:"verbinde verbindest verbindet verbinden verbindet verbinden",pt:"verband verbandest/verbandst verband verbanden verbandet verbanden",pp:"verbunden",aux:"haben",imp:["Verbinde/Verbind","Verbindet","Verbinden Sie"],n:"Prefix inseparabil ver-: participiu fără ge- (verbunden)."},
+  "anschließen":{ro:"a conecta (cablu, motor)",sep:"an",pr:"schließe schließt schließt schließen schließt schließen",pt:"schloss schlossest schloss schlossen schlosst schlossen",pp:"angeschlossen",aux:"haben",imp:["Schließ/Schließe","Schließt","Schließen Sie"]},
+  "einschalten":{ro:"a porni (un aparat)",sep:"ein",pr:"schalte schaltest schaltet schalten schaltet schalten",pt:"schaltete schaltetest schaltete schalteten schaltetet schalteten",pp:"eingeschaltet",aux:"haben",imp:["Schalte/Schalt","Schaltet","Schalten Sie"]},
+  "ausschalten":{ro:"a opri (un aparat)",sep:"aus",pr:"schalte schaltest schaltet schalten schaltet schalten",pt:"schaltete schaltetest schaltete schalteten schaltetet schalteten",pp:"ausgeschaltet",aux:"haben",imp:["Schalte/Schalt","Schaltet","Schalten Sie"]},
+  "laden":{ro:"a încărca (bateria)",irr:1,pr:"lade lädst lädt laden ladet laden",pt:"lud ludst/ludest lud luden ludet luden",pp:"geladen",aux:"haben",imp:["Lade/Lad","Ladet","Laden Sie"],n:"a → ä la du/er (lädst, lädt); ihr ladet."},
+  "fahren":{ro:"a merge (cu un vehicul), a conduce",irr:1,pr:"fahre fährst fährt fahren fahrt fahren",pt:"fuhr fuhrst fuhr fuhren fuhrt fuhren",pp:"gefahren",aux:"sein",imp:["Fahr/Fahre","Fahrt","Fahren Sie"],n:"a → ä doar la du/er. Perfekt cu sein (ist gefahren); cu obiect direct cu haben (Papa hat mich gefahren)."},
+  "bewegen":{ro:"a mișca",pr:"bewege bewegst bewegt bewegen bewegt bewegen",pt:"bewegte bewegtest bewegte bewegten bewegtet bewegten",pp:"bewegt",aux:"haben",imp:["Beweg/Bewege","Bewegt","Bewegen Sie"],n:"Prefix be-: participiu fără ge- (bewegt)."},
+  "funktionieren":{ro:"a funcționa",only3:1,pr:"funktioniere funktionierst funktioniert funktionieren funktioniert funktionieren",pt:"funktionierte funktioniertest funktionierte funktionierten funktioniertet funktionierten",pp:"funktioniert",aux:"haben",imp:null},
+  "kaputtgehen":{ro:"a se strica",sep:"kaputt",only3:1,pr:"gehe gehst geht gehen geht gehen",pt:"ging gingst ging gingen gingt gingen",pp:"kaputtgegangen",aux:"sein",imp:null,n:"Perfekt cu sein: ist kaputtgegangen."},
+  "reparieren":{ro:"a repara",pr:"repariere reparierst repariert reparieren repariert reparieren",pt:"reparierte repariertest reparierte reparierten repariertet reparierten",pp:"repariert",aux:"haben",imp:["Reparier/Repariere","Repariert","Reparieren Sie"]},
+  "zusammenbauen":{ro:"a asambla",sep:"zusammen",pr:"baue baust baut bauen baut bauen",pt:"baute bautest baute bauten bautet bauten",pp:"zusammengebaut",aux:"haben",imp:["Bau/Baue","Baut","Bauen Sie"]},
+  "auseinandernehmen":{ro:"a demonta",sep:"auseinander",irr:1,pr:"nehme nimmst nimmt nehmen nehmt nehmen",pt:"nahm nahmst nahm nahmen nahmt nahmen",pp:"auseinandergenommen",aux:"haben",imp:["Nimm","Nehmt","Nehmen Sie"],n:"Ca nehmen: du nimmst … auseinander; imperativ Nimm … auseinander!"},
+  "warten":{ro:"a aștepta",pr:"warte wartest wartet warten wartet warten",pt:"wartete wartetest wartete warteten wartetet warteten",pp:"gewartet",aux:"haben",imp:["Warte/Wart","Wartet","Warten Sie"],n:"Rădăcină în -t: du wartest, er wartet, ihr wartet."},
+  "zuhören":{ro:"a asculta (cu atenție)",sep:"zu",pr:"höre hörst hört hören hört hören",pt:"hörte hörtest hörte hörten hörtet hörten",pp:"zugehört",aux:"haben",imp:["Hör/Höre","Hört","Hören Sie"]},
+  "aufpassen":{ro:"a fi atent, a avea grijă",sep:"auf",pr:"passe passt passt passen passt passen",pt:"passte passtest passte passten passtet passten",pp:"aufgepasst",aux:"haben",imp:["Pass/Passe","Passt","Passen Sie"]},
+  "sich setzen":{ro:"a se așeza",refl:1,pr:"setze setzt setzt setzen setzt setzen",pt:"setzte setztest setzte setzten setztet setzten",pp:"gesetzt",aux:"haben",imp:["Setz/Setze","Setzt","Setzen Sie"],n:"Reflexiv: ich setze mich, du setzt dich… Imperativ: Setz dich! Setzt euch! Setzen Sie sich!"},
+  "sich melden":{ro:"a ridica mâna; a da de veste",refl:1,pr:"melde meldest meldet melden meldet melden",pt:"meldete meldetest meldete meldeten meldetet meldeten",pp:"gemeldet",aux:"haben",imp:["Melde/Meld","Meldet","Melden Sie"],n:"Reflexiv: Melde dich! Meldet euch! Melden Sie sich!"},
+  "mitbringen":{ro:"a aduce (cu sine)",sep:"mit",pr:"bringe bringst bringt bringen bringt bringen",pt:"brachte brachtest brachte brachten brachtet brachten",pp:"mitgebracht",aux:"haben",imp:["Bring/Bringe","Bringt","Bringen Sie"],n:"Verb mixt: Prät. brachte … mit, participiu mitgebracht."},
+  "abholen":{ro:"a lua pe cineva (de undeva)",sep:"ab",pr:"hole holst holt holen holt holen",pt:"holte holtest holte holten holtet holten",pp:"abgeholt",aux:"haben",imp:["Hol/Hole","Holt","Holen Sie"]},
+  "kommen":{ro:"a veni",ptf:1,pr:"komme kommst kommt kommen kommt kommen",pt:"kam kamst kam kamen kamt kamen",pp:"gekommen",aux:"sein",imp:["Komm/Komme","Kommt","Kommen Sie"],n:"Perfekt cu sein: ist gekommen."},
+  "gehen":{ro:"a merge (pe jos), a pleca",ptf:1,pr:"gehe gehst geht gehen geht gehen",pt:"ging gingst ging gingen gingt gingen",pp:"gegangen",aux:"sein",imp:["Geh/Gehe","Geht","Gehen Sie"],n:"Perfekt cu sein: ist gegangen."},
+  "bleiben":{ro:"a rămâne",pr:"bleibe bleibst bleibt bleiben bleibt bleiben",pt:"blieb bliebst blieb blieben bliebt blieben",pp:"geblieben",aux:"sein",imp:["Bleib/Bleibe","Bleibt","Bleiben Sie"],n:"Perfekt cu sein (de reținut): ist geblieben."},
+  "wissen":{ro:"a ști",irr:1,ptf:1,pr:"weiß weißt weiß wissen wisst wissen",pt:"wusste wusstest wusste wussten wusstet wussten",pp:"gewusst",aux:"haben",imp:null,n:"La singular: weiß (ich/er fără terminație). Prät. wusste, Perfekt hat gewusst."},
+  "finden":{ro:"a găsi; a considera",pr:"finde findest findet finden findet finden",pt:"fand fandest/fandst fand fanden fandet fanden",pp:"gefunden",aux:"haben",imp:["Finde/Find","Findet","Finden Sie"],n:"Rădăcină în -d: du findest, er findet, ihr findet."},
+  "verlieren":{ro:"a pierde",pr:"verliere verlierst verliert verlieren verliert verlieren",pt:"verlor verlorst verlor verloren verlort verloren",pp:"verloren",aux:"haben",imp:["Verlier/Verliere","Verliert","Verlieren Sie"],n:"Prefix ver-: participiu fără ge- (verloren)."},
+  "teilen":{ro:"a împărți",pr:"teile teilst teilt teilen teilt teilen",pt:"teilte teiltest teilte teilten teiltet teilten",pp:"geteilt",aux:"haben",imp:["Teil/Teile","Teilt","Teilen Sie"]},
+  "dürfen":{ro:"a avea voie",modal:1,ptf:1,pr:"darf darfst darf dürfen dürft dürfen",pt:"durfte durftest durfte durften durftet durften",pp:"gedurft",aux:"haben",imp:null,n:"Modal: ich/er darf. Prät. fără umlaut: durfte."},
+  "müssen":{ro:"a trebui",modal:1,ptf:1,pr:"muss musst muss müssen müsst müssen",pt:"musste musstest musste mussten musstet mussten",pp:"gemusst",aux:"haben",imp:null,n:"Modal: ich/er muss. Prät. fără umlaut: musste."},
+  "können":{ro:"a putea, a ști să",modal:1,ptf:1,pr:"kann kannst kann können könnt können",pt:"konnte konntest konnte konnten konntet konnten",pp:"gekonnt",aux:"haben",imp:null,n:"Modal: ich/er kann. Prät. fără umlaut: konnte."},
+  "sollen":{ro:"a trebui (la cererea cuiva)",modal:1,ptf:1,pr:"soll sollst soll sollen sollt sollen",pt:"sollte solltest sollte sollten solltet sollten",pp:"gesollt",aux:"haben",imp:null,n:"Modal: ich/er soll. „Soll ich…?” = „Să…?”"},
+  "wollen":{ro:"a vrea",modal:1,ptf:1,pr:"will willst will wollen wollt wollen",pt:"wollte wolltest wollte wollten wolltet wollten",pp:"gewollt",aux:"haben",imp:null,n:"Modal: ich/er will (nu „wollt”)."},
+  "möchten":{ro:"a dori (politicos)",modal:1,pr:"möchte möchtest möchte möchten möchtet möchten",pt:null,pp:null,aux:"haben",imp:null,n:"Fără Präteritum/Perfekt proprii: în trecut folosești wollen (wollte, hat gewollt). er möchte – fără -t."},
+  "werden":{ro:"a deveni; auxiliar pentru viitor",irr:1,ptf:1,pr:"werde wirst wird werden werdet werden",pt:"wurde wurdest wurde wurden wurdet wurden",pp:"geworden",aux:"sein",imp:null,n:"Futur I: werden + infinitiv la final (Wir werden bauen). du wirst, er wird."},
+  "sein":{ro:"a fi",irr:1,ptf:1,pr:"bin bist ist sind seid sind",pt:"war warst war waren wart waren",pp:"gewesen",aux:"sein",imp:["Sei","Seid","Seien Sie"],n:"ihr seid (cu d). Prät.: war, warst, wart. Perfekt: ist gewesen."},
+  "haben":{ro:"a avea",irr:1,ptf:1,pr:"habe hast hat haben habt haben",pt:"hatte hattest hatte hatten hattet hatten",pp:"gehabt",aux:"haben",imp:["Hab/Habe","Habt","Haben Sie"],n:"du hast, er hat (fără b). Prät.: hatte."},
+  "machen":{ro:"a face",pr:"mache machst macht machen macht machen",pt:"machte machtest machte machten machtet machten",pp:"gemacht",aux:"haben",imp:["Mach/Mache","Macht","Machen Sie"]},
+  "brauchen":{ro:"a avea nevoie de",pr:"brauche brauchst braucht brauchen braucht brauchen",pt:"brauchte brauchtest brauchte brauchten brauchtet brauchten",pp:"gebraucht",aux:"haben",imp:null},
+  "suchen":{ro:"a căuta",pr:"suche suchst sucht suchen sucht suchen",pt:"suchte suchtest suchte suchten suchtet suchten",pp:"gesucht",aux:"haben",imp:["Such/Suche","Sucht","Suchen Sie"]},
+  "spielen":{ro:"a (se) juca",pr:"spiele spielst spielt spielen spielt spielen",pt:"spielte spieltest spielte spielten spieltet spielten",pp:"gespielt",aux:"haben",imp:["Spiel/Spiele","Spielt","Spielen Sie"]},
+  "essen":{ro:"a mânca",irr:1,pr:"esse isst isst essen esst essen",pt:"aß aßest/aßt aß aßen aßt aßen",pp:"gegessen",aux:"haben",imp:["Iss","Esst","Essen Sie"],n:"e → i la du/er (isst) și la imperativ du (Iss!)."},
+  "trinken":{ro:"a bea",pr:"trinke trinkst trinkt trinken trinkt trinken",pt:"trank trankst trank tranken trankt tranken",pp:"getrunken",aux:"haben",imp:["Trink/Trinke","Trinkt","Trinken Sie"]},
+  "aufstehen":{ro:"a se ridica",sep:"auf",pr:"stehe stehst steht stehen steht stehen",pt:"stand standest/standst stand standen standet standen",pp:"aufgestanden",aux:"sein",imp:["Steh/Stehe","Steht","Stehen Sie"],n:"Perfekt cu sein: ist aufgestanden."},
+  "anziehen":{ro:"a îmbrăca, a pune (haine)",sep:"an",pr:"ziehe ziehst zieht ziehen zieht ziehen",pt:"zog zogst zog zogen zogt zogen",pp:"angezogen",aux:"haben",imp:["Zieh/Ziehe","Zieht","Ziehen Sie"]},
+  "vergessen":{ro:"a uita",irr:1,pr:"vergesse vergisst vergisst vergessen vergesst vergessen",pt:"vergaß vergaßest/vergaßt vergaß vergaßen vergaßt vergaßen",pp:"vergessen",aux:"haben",imp:["Vergiss","Vergesst","Vergessen Sie"],n:"e → i la du/er (vergisst) și la imperativ du (Vergiss!). Participiu = infinitiv."},
+  "sprechen":{ro:"a vorbi",irr:1,pr:"spreche sprichst spricht sprechen sprecht sprechen",pt:"sprach sprachst sprach sprachen spracht sprachen",pp:"gesprochen",aux:"haben",imp:["Sprich","Sprecht","Sprechen Sie"],n:"e → i la du/er (sprichst) și la imperativ du (Sprich!)."},
+  "anmelden":{ro:"a înscrie",sep:"an",pr:"melde meldest meldet melden meldet melden",pt:"meldete meldetest meldete meldeten meldetet meldeten",pp:"angemeldet",aux:"haben",imp:["Melde/Meld","Meldet","Melden Sie"]},
+  "schicken":{ro:"a trimite",pr:"schicke schickst schickt schicken schickt schicken",pt:"schickte schicktest schickte schickten schicktet schickten",pp:"geschickt",aux:"haben",imp:["Schick/Schicke","Schickt","Schicken Sie"]}
+},
+
+exercises: [
+/* ---------- Completare · ihr ---------- */
+{t:"f",c:"ihr sep",h:"aufräumen|ihr|praes",s:"{Räumt} ihr bitte die Teile {auf}?",ro:"Strângeți, vă rog, piesele?"},
+{t:"f",c:"ihr",h:"haben|ihr|praes",s:"{Habt} ihr alle ein Tablet?",ro:"Aveți toți câte o tabletă?"},
+{t:"f",c:"ihr",h:"bauen|ihr|praes",s:"Was {baut} ihr heute?",ro:"Ce construiți azi?"},
+{t:"f",c:"ihr",h:"sein|ihr|praes",s:"{Seid} ihr fertig?",ro:"Ați terminat?",e:"sein la ihr: seid (cu d!). Nu confunda cu „seit” (de când)."},
+{t:"f",c:"ihr irreg",h:"wissen|ihr|praes",s:"{Wisst} ihr, wo der Motor ist?",ro:"Știți unde e motorul?"},
+{t:"f",c:"ihr irreg",h:"nehmen|ihr|praes",s:"Ihr {nehmt} jetzt bitte die grüne Kiste.",ro:"Acum luați, vă rog, cutia verde.",e:"La ihr NU se schimbă vocala: ihr nehmt (dar du nimmst)."},
+{t:"f",c:"ihr irreg",h:"sehen|ihr|praes",s:"{Seht} ihr das Licht am Hub?",ro:"Vedeți lumina de pe hub?"},
+{t:"f",c:"ihr irreg",h:"helfen|ihr|praes",s:"{Helft} ihr Paul beim Bauen?",ro:"Îl ajutați pe Paul la construit?"},
+{t:"f",c:"ihr irreg",h:"lesen|ihr|praes",s:"Ihr {lest} zuerst die Bauanleitung.",ro:"Mai întâi citiți instrucțiunile de montaj."},
+{t:"f",c:"ihr irreg",h:"fahren|ihr|praes",s:"Ihr {fahrt} nachher mit dem Bus nach Hause, oder?",ro:"După aceea mergeți acasă cu autobuzul, nu?",e:"ihr fahrt – fără umlaut! ä apare doar la du fährst și er fährt."},
+{t:"f",c:"ihr irreg",h:"geben|ihr|praes",s:"{Gebt} ihr mir bitte die Kabel?",ro:"Îmi dați, vă rog, cablurile?"},
+{t:"f",c:"ihr modal",h:"dürfen|ihr|praes",s:"Ihr {dürft} jetzt Pause machen.",ro:"Acum aveți voie să luați pauză."},
+{t:"f",c:"ihr modal",h:"können|ihr|praes",s:"{Könnt} ihr mir kurz zuhören?",ro:"Puteți să mă ascultați puțin?"},
+{t:"f",c:"ihr modal",h:"müssen|ihr|praes",s:"Ihr {müsst} den Hub zuerst einschalten.",ro:"Trebuie să porniți mai întâi hub-ul."},
+{t:"f",c:"ihr modal",h:"wollen|ihr|praes",s:"{Wollt} ihr heute einen Roboter-Hund bauen?",ro:"Vreți să construiți azi un câine-robot?"},
+{t:"f",c:"ihr modal",h:"sollen|ihr|praes",s:"Ihr {sollt} leise sein, wenn ich etwas erkläre.",ro:"Trebuie să fiți liniștiți când explic ceva."},
+{t:"f",c:"ihr modal",h:"möchten|ihr|praes",s:"{Möchtet} ihr etwas trinken?",ro:"Vreți să beți ceva?"},
+{t:"f",c:"ihr sep",h:"zuhören|ihr|praes",s:"{Hört} ihr mir bitte {zu}?",ro:"Mă ascultați, vă rog?"},
+{t:"f",c:"ihr sep",h:"aufpassen|ihr|praes",s:"{Passt} ihr bitte auf die kleinen Teile {auf}?",ro:"Aveți grijă, vă rog, de piesele mici?"},
+{t:"f",c:"ihr sep irreg",h:"anfangen|ihr|praes",s:"Wann {fangt} ihr {an}?",ro:"Când începeți?",e:"ihr fangt an – fără umlaut (doar du fängst, er fängt)."},
+{t:"f",c:"ihr sep",h:"ausprobieren|ihr|praes",s:"{Probiert} ihr das Programm noch einmal {aus}?",ro:"Mai încercați o dată programul?"},
+{t:"f",c:"ihr sep",h:"anschließen|ihr|praes",s:"Ihr {schließt} den Motor an Port A {an}.",ro:"Conectați motorul la portul A."},
+{t:"f",c:"ihr",h:"finden|ihr|praes",s:"Was {findet} ihr besser, den Kran oder das Auto?",ro:"Ce vi se pare mai bun, macaraua sau mașina?",e:"Rădăcina se termină în -d → ihr findet (se adaugă -e-)."},
+{t:"f",c:"ihr",h:"bleiben|ihr|praes",s:"{Bleibt} ihr bitte an euren Plätzen?",ro:"Rămâneți, vă rog, la locurile voastre?"},
+{t:"f",c:"ihr",h:"programmieren|ihr|praes",s:"Wie {programmiert} ihr den Sensor?",ro:"Cum programați senzorul?"},
+{t:"f",c:"ihr",h:"teilen|ihr|praes",s:"{Teilt} ihr euch bitte die Teile?",ro:"Vă împărțiți, vă rog, piesele?"},
+{t:"f",c:"ihr",h:"warten|ihr|praes",s:"Ihr {wartet} hier, bis eure Eltern kommen.",ro:"Așteptați aici până vin părinții voștri.",e:"Rădăcina în -t → ihr wartet (cu -e-)."},
+{t:"f",c:"ihr",h:"testen|ihr|praes",s:"Zuerst {testet} ihr den Motor.",ro:"Mai întâi testați motorul."},
+{t:"f",c:"ihr",h:"spielen|ihr|praes",s:"In der Pause {spielt} ihr draußen.",ro:"În pauză vă jucați afară."},
+
+/* ---------- Completare · du / er (neregulate) ---------- */
+{t:"f",c:"irreg",h:"nehmen|du|praes",s:"{Nimmst} du bitte den blauen Motor?",ro:"Iei, te rog, motorul albastru?",e:"nehmen: e → i și dublu m: du nimmst, er nimmt."},
+{t:"f",c:"irreg",h:"geben|du|praes",s:"Mia, {gibst} du mir bitte das Kabel?",ro:"Mia, îmi dai, te rog, cablul?"},
+{t:"f",c:"irreg",h:"sehen|du|praes",s:"{Siehst} du den Fehler im Programm?",ro:"Vezi greșeala din program?"},
+{t:"f",c:"irreg",h:"helfen|du|praes",s:"{Hilfst} du Leon beim Zusammenbauen?",ro:"Îl ajuți pe Leon la asamblare?"},
+{t:"f",c:"irreg",h:"lesen|du|praes",s:"{Liest} du bitte den Satz auf dem Bildschirm?",ro:"Citești, te rog, propoziția de pe ecran?",e:"du liest (nu „liesst”): rădăcina se termină în -s, deci se adaugă doar -t."},
+{t:"f",c:"irreg",h:"fahren|er|praes",s:"Der Roboter {fährt} jetzt geradeaus.",ro:"Robotul merge acum drept înainte."},
+{t:"f",c:"irreg",h:"nehmen|er|praes",s:"Paul {nimmt} die rote Kiste.",ro:"Paul ia cutia roșie."},
+{t:"f",c:"irreg sie",h:"helfen|er|praes",s:"Emma {hilft} heute den Kleinen.",ro:"Emma îi ajută azi pe cei mici.",e:"Emma = sie (ea) → aceeași formă ca la er: sie hilft."},
+{t:"f",c:"irreg",h:"laden|er|praes",s:"Der Hub {lädt} gerade.",ro:"Hub-ul se încarcă acum."},
+{t:"f",c:"irreg",h:"laden|du|praes",s:"Du {lädst} den Hub mit dem USB-Kabel.",ro:"Încarci hub-ul cu cablul USB."},
+{t:"f",c:"irreg",h:"sehen|er|praes",s:"Leon {sieht} das Problem sofort.",ro:"Leon vede problema imediat."},
+{t:"f",c:"irreg",h:"wissen|du|praes",s:"{Weißt} du, wo das Kabel ist?",ro:"Știi unde e cablul?"},
+{t:"f",c:"irreg",h:"wissen|er|praes",s:"Ben {weiß} die Antwort.",ro:"Ben știe răspunsul.",e:"wissen: ich weiß, du weißt, er weiß – ich și er au aceeași formă, fără -t."},
+{t:"f",c:"irreg",h:"fahren|du|praes",s:"{Fährst} du heute mit dem Fahrrad nach Hause?",ro:"Mergi azi acasă cu bicicleta?"},
+{t:"f",c:"irreg sep",h:"anfangen|du|praes",s:"Du {fängst} mit dem Motor {an}.",ro:"Tu începi cu motorul."},
+{t:"f",c:"irreg sep",h:"anfangen|er|praes",s:"Wer {fängt} {an}?",ro:"Cine începe?"},
+{t:"f",c:"irreg sie",h:"geben|er|praes",s:"Lena {gibt} jedem Kind einen Sensor.",ro:"Lena îi dă fiecărui copil un senzor."},
+{t:"f",c:"irreg",h:"essen|du|praes",s:"{Isst} du dein Brot in der Pause?",ro:"Îți mănânci sandvișul în pauză?"},
+{t:"f",c:"irreg",h:"essen|er|praes",s:"Jonas {isst} gerade, er kommt gleich.",ro:"Jonas mănâncă acum, vine imediat."},
+{t:"f",c:"irreg",h:"vergessen|du|praes",s:"Du {vergisst} immer deine Trinkflasche!",ro:"Îți uiți mereu sticla de apă!"},
+{t:"f",c:"irreg",h:"sprechen|du|praes",s:"{Sprichst} du bitte etwas leiser?",ro:"Vorbești, te rog, puțin mai încet?"},
+{t:"f",c:"irreg sep",h:"auseinandernehmen|er|praes",s:"Noah {nimmt} den Roboter {auseinander}.",ro:"Noah demontează robotul."},
+{t:"f",c:"irreg",h:"wissen|ich|praes",s:"Ich {weiß} es nicht, ich schaue nach.",ro:"Nu știu, mă uit."},
+{t:"f",c:"irreg",h:"sein|du|praes",s:"Du {bist} heute mein Helfer.",ro:"Azi tu ești ajutorul meu."},
+{t:"f",c:"irreg",h:"haben|du|praes",s:"{Hast} du eine Idee?",ro:"Ai o idee?"},
+{t:"f",c:"irreg",h:"haben|er|praes",s:"Der Roboter {hat} zwei Motoren.",ro:"Robotul are două motoare."},
+
+/* ---------- Completare · Präsens (diverse) ---------- */
+{t:"f",c:"",h:"funktionieren|er|praes",s:"Das Programm {funktioniert} nicht.",ro:"Programul nu funcționează."},
+{t:"f",c:"",h:"drehen|er|praes",s:"Der Motor {dreht} sich zu langsam.",ro:"Motorul se învârte prea încet."},
+{t:"f",c:"",h:"drücken|du|praes",s:"Du {drückst} den mittleren Knopf am Hub.",ro:"Apeși butonul din mijloc de pe hub."},
+{t:"f",c:"",h:"zeigen|ich|praes",s:"Ich {zeige} euch jetzt, wie das geht.",ro:"Acum vă arăt cum se face."},
+{t:"f",c:"",h:"erklären|ich|praes",s:"Ich {erkläre} es noch einmal.",ro:"Mai explic o dată."},
+{t:"f",c:"",h:"warten|wir|praes",s:"Wir {warten}, bis alle fertig sind.",ro:"Așteptăm până termină toți."},
+{t:"f",c:"",h:"warten|du|praes",s:"{Wartest} du bitte kurz?",ro:"Aștepți, te rog, puțin?",e:"Rădăcina în -t → du wartest (cu -e-)."},
+{t:"f",c:"",h:"finden|er|praes",s:"Der Sensor {findet} die Farbe nicht.",ro:"Senzorul nu găsește culoarea."},
+{t:"f",c:"",h:"verlieren|du|praes",s:"Sonst {verlierst} du die kleinen Teile.",ro:"Altfel pierzi piesele mici."},
+{t:"f",c:"",h:"verbinden|ich|praes",s:"Ich {verbinde} das Tablet mit dem Hub.",ro:"Conectez tableta la hub."},
+{t:"f",c:"",h:"verbinden|du|praes",s:"{Verbindest} du den Hub über Bluetooth?",ro:"Conectezi hub-ul prin Bluetooth?"},
+{t:"f",c:"",h:"bewegen|er|praes",s:"Der Roboter {bewegt} den Arm nach oben.",ro:"Robotul mișcă brațul în sus."},
+{t:"f",c:"",h:"testen|wir|praes",s:"Wir {testen} jetzt das Programm.",ro:"Acum testăm programul."},
+{t:"f",c:"",h:"testen|er|praes",s:"Ben {testet} den Abstandssensor.",ro:"Ben testează senzorul de distanță."},
+{t:"f",c:"",h:"reparieren|ich|praes",s:"Ich {repariere} das schnell.",ro:"Repar asta repede."},
+{t:"f",c:"sep",h:"einschalten|ich|praes",s:"Ich {schalte} den Hub {ein}.",ro:"Pornesc hub-ul."},
+{t:"f",c:"sep",h:"ausschalten|du|praes",s:"{Schaltest} du bitte das Licht {aus}?",ro:"Stingi, te rog, lumina?"},
+{t:"f",c:"sep",h:"zusammenbauen|wir|praes",s:"Heute {bauen} wir einen Greifarm {zusammen}.",ro:"Azi asamblăm un braț de prindere."},
+{t:"f",c:"sep",h:"mitbringen|du|praes",s:"{Bringst} du nächste Woche dein Ladekabel {mit}?",ro:"Îți aduci săptămâna viitoare cablul de încărcare?"},
+{t:"f",c:"sep",h:"aufhören|wir|praes",s:"Um fünf {hören} wir {auf}.",ro:"La cinci ne oprim."},
+{t:"f",c:"sep",h:"aufräumen|ich|praes",s:"Ich {räume} die Tablets {auf}.",ro:"Eu strâng tabletele."},
+{t:"f",c:"sep",h:"aufstehen|wir|praes",s:"Wir {stehen} kurz {auf} und bewegen uns.",ro:"Ne ridicăm puțin și ne mișcăm."},
+{t:"f",c:"sep",h:"zuhören|er|praes",s:"Finn {hört} nicht {zu}.",ro:"Finn nu ascultă."},
+{t:"f",c:"",h:"sich melden|du|praes",s:"Du {meldest} dich, wenn du fertig bist.",ro:"Ridici mâna când ai terminat."},
+{t:"f",c:"",h:"sich setzen|wir|praes",s:"Wir {setzen} uns in den Kreis.",ro:"Ne așezăm în cerc."},
+{t:"f",c:"",h:"suchen|ich|praes",s:"Ich {suche} das graue Zahnrad.",ro:"Caut roata dințată gri."},
+{t:"f",c:"",h:"brauchen|wir|praes",s:"Wir {brauchen} noch zwei Kabel.",ro:"Mai avem nevoie de două cabluri."},
+{t:"f",c:"",h:"machen|wir|praes",s:"Jetzt {machen} wir zehn Minuten Pause.",ro:"Acum facem zece minute pauză."},
+{t:"f",c:"",h:"trinken|du|praes",s:"{Trinkst} du genug Wasser?",ro:"Bei destulă apă?"},
+{t:"f",c:"",h:"schauen|du|praes",s:"{Schaust} du bitte mal auf den Bildschirm?",ro:"Te uiți, te rog, la ecran?"},
+{t:"f",c:"",h:"kommen|er|praes",s:"Wann {kommt} dein Papa?",ro:"Când vine tatăl tău?"},
+{t:"f",c:"",h:"gehen|wir|praes",s:"Wir {gehen} jetzt in den Pausenraum.",ro:"Acum mergem în camera de pauză."},
+{t:"f",c:"",h:"teilen|du|praes",s:"{Teilst} du die Steine mit Ella?",ro:"Împarți piesele cu Ella?"},
+
+/* ---------- Completare · Sie (formal) / sie (ei, ea) ---------- */
+{t:"f",c:"sie modal",h:"können|Sie|praes",s:"{Können} Sie Ihr Kind heute um 17 Uhr abholen?",ro:"Puteți să vă luați copilul azi la ora 17?"},
+{t:"f",c:"sie sep",h:"mitbringen|sie|praes",s:"Die Kinder {bringen} ihre Hausschuhe {mit}.",ro:"Copiii își aduc papucii de casă.",e:"die Kinder = sie (ei, plural) → aceeași formă ca infinitivul."},
+{t:"f",c:"sie",h:"haben|Sie|praes",s:"{Haben} Sie noch Fragen?",ro:"Mai aveți întrebări?"},
+{t:"f",c:"sie",h:"sein|sie|praes",s:"Die Kinder {sind} heute sehr fleißig.",ro:"Copiii sunt foarte harnici azi."},
+{t:"f",c:"sie",h:"bauen|sie|praes",s:"Mia und Emma {bauen} zusammen einen Kran.",ro:"Mia și Emma construiesc împreună o macara."},
+{t:"f",c:"sie modal",h:"möchten|Sie|praes",s:"Frau Weber, {möchten} Sie das Projekt sehen?",ro:"Doamnă Weber, doriți să vedeți proiectul?"},
+{t:"f",c:"sie irreg",h:"wissen|Sie|praes",s:"{Wissen} Sie schon, ob Lena nächste Woche kommt?",ro:"Știți deja dacă Lena vine săptămâna viitoare?"},
+{t:"f",c:"sie irreg",h:"helfen|er|praes",s:"Ihre Tochter {hilft} immer den anderen Kindern.",ro:"Fiica dumneavoastră îi ajută mereu pe ceilalți copii.",e:"Ihre Tochter = sie (ea, singular) → sie hilft. „Ihre” cu majusculă = al dumneavoastră."},
+{t:"f",c:"sie irreg",h:"fahren|Sie|praes",s:"{Fahren} Sie mit dem Auto? Dann können Sie hinten parken.",ro:"Veniți cu mașina? Atunci puteți parca în spate.",e:"Sie (formal) = forma de plural, fără umlaut: Sie fahren."},
+{t:"f",c:"sie irreg",h:"sehen|Sie|praes",s:"Hier {sehen} Sie das Programm von Ihrem Sohn.",ro:"Aici vedeți programul fiului dumneavoastră."},
+{t:"f",c:"sie irreg",h:"nehmen|sie|praes",s:"Lena und Ben {nehmen} die Teile aus der Kiste.",ro:"Lena și Ben iau piesele din cutie.",e:"Plural (sie = ei) → nehmen, fără schimbare de vocală."},
+{t:"f",c:"sie sep",h:"abholen|sie|praes",s:"Die Eltern {holen} die Kinder um 17 Uhr {ab}.",ro:"Părinții îi iau pe copii la ora 17."},
+{t:"f",c:"sie sep irreg",h:"anfangen|sie|praes",s:"Die Kinder {fangen} um 15 Uhr {an}.",ro:"Copiii încep la ora 15."},
+{t:"f",c:"sie sep irreg",h:"anfangen|er|praes",s:"Mia {fängt} heute später {an}.",ro:"Mia începe azi mai târziu.",e:"Mia = sie (ea) → ca er: sie fängt an."},
+{t:"f",c:"sie sep",h:"aufräumen|sie|praes",s:"Die Jungs {räumen} schon {auf}.",ro:"Băieții deja strâng."},
+{t:"f",c:"sie modal",h:"müssen|Sie|praes",s:"Sie {müssen} nichts mitbringen, wir haben alles.",ro:"Nu trebuie să aduceți nimic, avem tot."},
+{t:"f",c:"sie irreg",h:"sprechen|Sie|praes",s:"{Sprechen} Sie Englisch? Dann erkläre ich es auf Englisch.",ro:"Vorbiți engleză? Atunci vă explic în engleză."},
+{t:"f",c:"sie modal",h:"dürfen|er|praes",s:"Ihr Kind {darf} gern sein eigenes Tablet mitbringen.",ro:"Copilul dumneavoastră își poate aduce tableta proprie.",e:"Ihr Kind = es (persoana a 3-a singular) → darf."},
+{t:"f",c:"sie modal",h:"sollen|sie|praes",s:"Die Kinder {sollen} bequeme Kleidung tragen.",ro:"Copiii ar trebui să poarte haine comode."},
+{t:"f",c:"sie",h:"sein|Sie|praes",s:"{Sind} Sie die Mama von Noah?",ro:"Sunteți mama lui Noah?"},
+
+/* ---------- Completare · Imperativ du ---------- */
+{t:"f",c:"imp irreg",h:"nehmen|du|imp",s:"{Nimm} bitte das Kabel!",ro:"Ia, te rog, cablul!"},
+{t:"f",c:"imp irreg",h:"geben|du|imp",s:"{Gib} mir bitte den Sensor!",ro:"Dă-mi, te rog, senzorul!"},
+{t:"f",c:"imp irreg",h:"sehen|du|imp",s:"{Sieh|Siehe} mal, der Roboter fährt!",ro:"Uite, robotul merge!"},
+{t:"f",c:"imp irreg",h:"helfen|du|imp",s:"{Hilf} bitte Emma!",ro:"Ajut-o, te rog, pe Emma!"},
+{t:"f",c:"imp irreg",h:"lesen|du|imp",s:"{Lies} die Aufgabe noch einmal!",ro:"Mai citește o dată sarcina!"},
+{t:"f",c:"imp sep",h:"einschalten|du|imp",s:"{Schalte|Schalt} den Hub {ein}!",ro:"Pornește hub-ul!"},
+{t:"f",c:"imp",h:"drücken|du|imp",s:"{Drück|Drücke} den grünen Knopf!",ro:"Apasă butonul verde!"},
+{t:"f",c:"imp sep",h:"aufhören|du|imp",s:"{Hör|Höre} bitte {auf}, Leon!",ro:"Oprește-te, te rog, Leon!"},
+{t:"f",c:"imp",h:"sich setzen|du|imp",s:"{Setz|Setze} dich bitte!",ro:"Așază-te, te rog!"},
+{t:"f",c:"imp",h:"warten|du|imp",s:"{Warte|Wart} kurz, ich komme!",ro:"Așteaptă puțin, vin!"},
+{t:"f",c:"imp sep",h:"aufpassen|du|imp",s:"{Pass|Passe} {auf}, das Teil ist sehr klein!",ro:"Ai grijă, piesa e foarte mică!"},
+{t:"f",c:"imp",h:"kommen|du|imp",s:"{Komm|Komme} mal her, Paul!",ro:"Vino puțin încoace, Paul!"},
+{t:"f",c:"imp irreg",h:"sein|du|imp",s:"{Sei} bitte leise!",ro:"Fii, te rog, liniștit!"},
+{t:"f",c:"imp",h:"zeigen|du|imp",s:"{Zeig|Zeige} mir dein Programm!",ro:"Arată-mi programul tău!"},
+{t:"f",c:"imp irreg",h:"vergessen|du|imp",s:"{Vergiss} deine Jacke nicht!",ro:"Nu-ți uita geaca!"},
+{t:"f",c:"imp irreg",h:"essen|du|imp",s:"{Iss} bitte am Tisch!",ro:"Mănâncă, te rog, la masă!"},
+{t:"f",c:"imp",h:"sich melden|du|imp",s:"{Melde|Meld} dich, wenn du fertig bist!",ro:"Ridică mâna când ai terminat!"},
+{t:"f",c:"imp sep",h:"ausprobieren|du|imp",s:"{Probier|Probiere} es noch einmal {aus}!",ro:"Mai încearcă o dată!"},
+{t:"f",c:"imp irreg",h:"sprechen|du|imp",s:"{Sprich} bitte leiser!",ro:"Vorbește, te rog, mai încet!"},
+{t:"f",c:"imp sep",h:"zusammenbauen|du|imp",s:"{Bau|Baue} den Roboter wieder {zusammen}!",ro:"Asamblează robotul la loc!"},
+{t:"f",c:"imp irreg",h:"fahren|du|imp",s:"{Fahr|Fahre} vorsichtig nach Hause!",ro:"Mergi cu grijă acasă!",e:"Imperativ du la fahren: Fahr! – fără ä (umlautul apare doar la du fährst / er fährt)."},
+{t:"f",c:"imp",h:"drehen|du|imp",s:"{Dreh|Drehe} das Rad nach links!",ro:"Rotește roata spre stânga!"},
+
+/* ---------- Completare · Imperativ ihr ---------- */
+{t:"f",c:"imp ihr irreg",h:"nehmen|ihr|imp",s:"{Nehmt} bitte eure Kisten!",ro:"Luați-vă, vă rog, cutiile!"},
+{t:"f",c:"imp ihr",h:"bauen|ihr|imp",s:"{Baut} jetzt den Greifarm!",ro:"Acum construiți brațul de prindere!"},
+{t:"f",c:"imp ihr sep",h:"aufräumen|ihr|imp",s:"{Räumt} bitte alles {auf}!",ro:"Strângeți, vă rog, tot!"},
+{t:"f",c:"imp ihr",h:"sich setzen|ihr|imp",s:"{Setzt} euch bitte in den Kreis!",ro:"Așezați-vă, vă rog, în cerc!"},
+{t:"f",c:"imp ihr sep",h:"zuhören|ihr|imp",s:"{Hört} mal {zu}!",ro:"Ascultați puțin!"},
+{t:"f",c:"imp ihr irreg",h:"geben|ihr|imp",s:"{Gebt} mir bitte die Tablets!",ro:"Dați-mi, vă rog, tabletele!"},
+{t:"f",c:"imp ihr irreg",h:"sein|ihr|imp",s:"{Seid} bitte leise!",ro:"Fiți, vă rog, liniștiți!"},
+{t:"f",c:"imp ihr sep",h:"ausschalten|ihr|imp",s:"{Schaltet} die Hubs {aus}!",ro:"Opriți hub-urile!"},
+{t:"f",c:"imp ihr",h:"sich melden|ihr|imp",s:"{Meldet} euch, wenn ihr eine Frage habt!",ro:"Ridicați mâna când aveți o întrebare!"},
+{t:"f",c:"imp ihr irreg",h:"lesen|ihr|imp",s:"{Lest} die Bauanleitung genau!",ro:"Citiți atent instrucțiunile de montaj!"},
+{t:"f",c:"imp ihr irreg",h:"helfen|ihr|imp",s:"{Helft} euch gegenseitig!",ro:"Ajutați-vă unii pe alții!"},
+{t:"f",c:"imp ihr",h:"kommen|ihr|imp",s:"{Kommt} bitte alle nach vorne!",ro:"Veniți, vă rog, toți în față!"},
+{t:"f",c:"imp ihr sep irreg",h:"anfangen|ihr|imp",s:"{Fangt} jetzt {an}!",ro:"Începeți acum!"},
+{t:"f",c:"imp ihr sep",h:"aufpassen|ihr|imp",s:"{Passt} auf die Kabel {auf}!",ro:"Aveți grijă la cabluri!"},
+{t:"f",c:"imp ihr sep",h:"anziehen|ihr|imp",s:"{Zieht} eure Jacken {an}, eure Eltern sind da!",ro:"Puneți-vă gecile, au venit părinții!"},
+{t:"f",c:"imp ihr",h:"warten|ihr|imp",s:"{Wartet}, bis ich „Los!“ sage!",ro:"Așteptați până spun „Start!”"},
+{t:"f",c:"imp ihr",h:"teilen|ihr|imp",s:"{Teilt} die Teile fair!",ro:"Împărțiți piesele corect!"},
+{t:"f",c:"imp ihr sep irreg",h:"auseinandernehmen|ihr|imp",s:"{Nehmt} die Roboter vorsichtig {auseinander}!",ro:"Demontați roboții cu grijă!"},
+{t:"f",c:"imp ihr irreg",h:"vergessen|ihr|imp",s:"{Vergesst} eure Trinkflaschen nicht!",ro:"Nu vă uitați sticlele de apă!"},
+{t:"f",c:"imp ihr",h:"bleiben|ihr|imp",s:"{Bleibt} bitte sitzen!",ro:"Rămâneți, vă rog, pe scaune!"},
+{t:"f",c:"imp ihr sep",h:"anschließen|ihr|imp",s:"{Schließt} den Sensor an Port B {an}!",ro:"Conectați senzorul la portul B!"},
+{t:"f",c:"imp ihr",h:"programmieren|ihr|imp",s:"{Programmiert} den Roboter so, dass er stoppt!",ro:"Programați robotul așa încât să se oprească!"},
+{t:"f",c:"imp ihr sep",h:"mitbringen|ihr|imp",s:"{Bringt} nächste Woche eure Ideen {mit}!",ro:"Aduceți-vă ideile săptămâna viitoare!"},
+
+/* ---------- Completare · Imperativ Sie ---------- */
+{t:"f",c:"imp sie",h:"kommen|Sie|imp",s:"{Kommen} Sie gerne herein!",ro:"Poftiți înăuntru!"},
+{t:"f",c:"imp sie",h:"schauen|Sie|imp",s:"{Schauen} Sie mal, was Ihr Kind gebaut hat!",ro:"Uitați-vă ce a construit copilul dumneavoastră!"},
+{t:"f",c:"imp sie",h:"warten|Sie|imp",s:"{Warten} Sie bitte kurz, die Kinder räumen noch auf.",ro:"Așteptați, vă rog, puțin, copiii încă strâng."},
+{t:"f",c:"imp sie irreg",h:"sein|Sie|imp",s:"{Seien} Sie bitte um 17 Uhr pünktlich da.",ro:"Vă rog să fiți aici la ora 17 fix.",e:"Imperativ Sie la sein: Seien Sie! (formă specială)."},
+{t:"f",c:"imp sie sep",h:"abholen|Sie|imp",s:"{Holen} Sie Ihr Kind bitte pünktlich {ab}.",ro:"Vă rog să vă luați copilul la timp."},
+{t:"f",c:"imp sie sep",h:"mitbringen|Sie|imp",s:"{Bringen} Sie bitte eine Trinkflasche {mit}.",ro:"Vă rog să aduceți o sticlă de apă."},
+{t:"f",c:"imp sie irreg",h:"nehmen|Sie|imp",s:"Herr Schmidt, {nehmen} Sie bitte Platz.",ro:"Domnule Schmidt, luați loc, vă rog."},
+{t:"f",c:"imp sie sep",h:"anmelden|Sie|imp",s:"{Melden} Sie Ihr Kind bitte bis Freitag {an}.",ro:"Vă rog să vă înscrieți copilul până vineri."},
+{t:"f",c:"imp sie",h:"schicken|Sie|imp",s:"{Schicken} Sie mir bitte eine Nachricht, wenn Ihr Kind krank ist.",ro:"Trimiteți-mi, vă rog, un mesaj dacă copilul e bolnav."},
+{t:"f",c:"imp sie irreg",h:"geben|Sie|imp",s:"{Geben} Sie mir bitte das Formular bis Montag.",ro:"Dați-mi, vă rog, formularul până luni."},
+
+/* ---------- Completare · Perfekt ---------- */
+{t:"f",c:"perfekt",h:"bauen|wir|perf",s:"Wir {haben} heute einen Roboter {gebaut}.",ro:"Azi am construit un robot."},
+{t:"f",c:"perfekt irreg",h:"nehmen|er|perf",s:"Leon {hat} das Kabel {genommen}.",ro:"Leon a luat cablul."},
+{t:"f",c:"perfekt sep",h:"anfangen|wir|perf",s:"Wir {haben} um 15 Uhr {angefangen}.",ro:"Am început la ora 15."},
+{t:"f",c:"perfekt sep ihr",h:"aufräumen|ihr|perf",s:"{Habt} ihr schon {aufgeräumt}?",ro:"Ați strâns deja?"},
+{t:"f",c:"perfekt sie",h:"kommen|er|perf",s:"Mia {ist} heute mit ihrer Oma {gekommen}.",ro:"Mia a venit azi cu bunica ei."},
+{t:"f",c:"perfekt sep",h:"kaputtgehen|er|perf",s:"Der Motor {ist} {kaputtgegangen}.",ro:"Motorul s-a stricat."},
+{t:"f",c:"perfekt",h:"testen|ich|perf",s:"Ich {habe} das Programm {getestet}.",ro:"Am testat programul."},
+{t:"f",c:"perfekt sep",h:"ausschalten|du|perf",s:"{Hast} du den Hub {ausgeschaltet}?",ro:"Ai oprit hub-ul?"},
+{t:"f",c:"perfekt sep",h:"ausprobieren|wir|perf",s:"Wir {haben} das neue Programm {ausprobiert}.",ro:"Am încercat programul nou.",e:"ausprobieren: separabil ȘI în -ieren → fără ge-: ausprobiert."},
+{t:"f",c:"perfekt ihr",h:"programmieren|ihr|perf",s:"Ihr {habt} super {programmiert}!",ro:"Ați programat super!",e:"Verbele în -ieren nu primesc ge-: programmiert."},
+{t:"f",c:"perfekt sie irreg",h:"helfen|er|perf",s:"Emma {hat} mir {geholfen}.",ro:"Emma m-a ajutat."},
+{t:"f",c:"perfekt",h:"erklären|ich|perf",s:"Ich {habe} es euch schon {erklärt}.",ro:"V-am explicat deja.",e:"Prefix inseparabil er- → fără ge-: erklärt."},
+{t:"f",c:"perfekt sep",h:"anschließen|er|perf",s:"Wer {hat} den Sensor {angeschlossen}?",ro:"Cine a conectat senzorul?"},
+{t:"f",c:"perfekt",h:"vergessen|er|perf",s:"Paul {hat} seine Brotdose {vergessen}.",ro:"Paul și-a uitat cutia cu mâncare.",e:"vergessen: participiul e identic cu infinitivul (prefix ver-, fără ge-)."},
+{t:"f",c:"perfekt",h:"bleiben|wir|perf",s:"Wir {sind} heute länger {geblieben}.",ro:"Azi am rămas mai mult."},
+{t:"f",c:"perfekt sie",h:"gehen|er|perf",s:"Lena {ist} schon nach Hause {gegangen}.",ro:"Lena a plecat deja acasă."},
+{t:"f",c:"perfekt ihr",h:"sehen|ihr|perf",s:"{Habt} ihr den Roboter von Ben {gesehen}?",ro:"Ați văzut robotul lui Ben?"},
+{t:"f",c:"perfekt",h:"verlieren|ich|perf",s:"Ich {habe} meinen Schlüssel {verloren}.",ro:"Mi-am pierdut cheia."},
+{t:"f",c:"perfekt",h:"fahren|er|perf",s:"Der Roboter {ist} gegen die Wand {gefahren}.",ro:"Robotul a intrat în perete."},
+{t:"f",c:"perfekt sep",h:"zusammenbauen|er|perf",s:"Ben {hat} den Kran ganz allein {zusammengebaut}.",ro:"Ben a asamblat macaraua complet singur."},
+{t:"f",c:"perfekt sep",h:"auseinandernehmen|wir|perf",s:"Wir {haben} den alten Roboter {auseinandergenommen}.",ro:"Am demontat robotul vechi."},
+{t:"f",c:"perfekt sie sep",h:"zuhören|er|perf",s:"Ihre Tochter {hat} heute sehr gut {zugehört}.",ro:"Fiica dumneavoastră a ascultat foarte bine azi."},
+{t:"f",c:"perfekt sie",h:"lesen|Sie|perf",s:"{Haben} Sie die E-Mail {gelesen}?",ro:"Ați citit e-mailul?"},
+{t:"f",c:"perfekt sie sep",h:"anmelden|Sie|perf",s:"{Haben} Sie Ihr Kind schon {angemeldet}?",ro:"V-ați înscris deja copilul?"},
+{t:"f",c:"perfekt sie",h:"schicken|ich|perf",s:"Ich {habe} Ihnen die Fotos {geschickt}.",ro:"V-am trimis pozele."},
+{t:"f",c:"perfekt",h:"finden|du|perf",s:"{Hast} du den Fehler {gefunden}?",ro:"Ai găsit greșeala?"},
+{t:"f",c:"perfekt",h:"teilen|wir|perf",s:"Wir {haben} die Teile fair {geteilt}.",ro:"Am împărțit piesele corect."},
+{t:"f",c:"perfekt",h:"bewegen|er|perf",s:"Der Roboter {hat} sich {bewegt}!",ro:"Robotul s-a mișcat!"},
+{t:"f",c:"perfekt",h:"laden|ich|perf",s:"Ich {habe} alle Hubs {geladen}.",ro:"Am încărcat toate hub-urile."},
+{t:"f",c:"perfekt sie",h:"sich setzen|sie|perf",s:"Die Kinder {haben} sich {gesetzt}.",ro:"Copiii s-au așezat."},
+{t:"f",c:"perfekt sep",h:"aufstehen|sie|perf",s:"Alle {sind} {aufgestanden}.",ro:"Toți s-au ridicat."},
+{t:"f",c:"perfekt sep",h:"aufhören|du|perf",s:"Warum {hast} du {aufgehört}?",ro:"De ce te-ai oprit?"},
+{t:"f",c:"perfekt",h:"drehen|ich|perf",s:"Ich {habe} das Teil {gedreht}, jetzt passt es.",ro:"Am rotit piesa, acum se potrivește."},
+{t:"f",c:"perfekt",h:"drücken|er|perf",s:"Wer {hat} den Knopf {gedrückt}?",ro:"Cine a apăsat butonul?"},
+{t:"f",c:"perfekt",h:"verbinden|wir|perf",s:"Wir {haben} das Tablet mit dem Hub {verbunden}.",ro:"Am conectat tableta la hub."},
+{t:"f",c:"perfekt sep",h:"mitbringen|ich|perf",s:"Ich {habe} Kekse {mitgebracht}.",ro:"Am adus biscuiți."},
+{t:"f",c:"perfekt",h:"funktionieren|er|perf",s:"Es {hat} {funktioniert}!",ro:"A funcționat!"},
+{t:"f",c:"perfekt",h:"reparieren|ich|perf",s:"Ich {habe} den Motor {repariert}.",ro:"Am reparat motorul."},
+{t:"f",c:"perfekt sie sep",h:"abholen|Sie|perf",s:"{Haben} Sie Mia schon {abgeholt}?",ro:"Ați luat-o deja pe Mia?"},
+{t:"f",c:"perfekt",h:"zeigen|du|perf",s:"{Hast} du mir dein Programm schon {gezeigt}?",ro:"Mi-ai arătat deja programul tău?"},
+{t:"f",c:"perfekt",h:"warten|wir|perf",s:"Wir {haben} lange auf den Bus {gewartet}.",ro:"Am așteptat mult autobuzul."},
+{t:"f",c:"perfekt sie",h:"sein|er|perf",s:"Ihr Sohn {ist} heute sehr fleißig {gewesen}.",ro:"Fiul dumneavoastră a fost foarte harnic azi."},
+{t:"f",c:"perfekt",h:"essen|du|perf",s:"{Hast} du schon {gegessen}?",ro:"Ai mâncat deja?"},
+{t:"f",c:"perfekt sep ihr",h:"einschalten|ihr|perf",s:"{Habt} ihr die Hubs {eingeschaltet}?",ro:"Ați pornit hub-urile?"},
+
+/* ---------- Completare · Präteritum ---------- */
+{t:"f",c:"praet",h:"sein|er|praet",s:"Der Hub {war} leer.",ro:"Hub-ul era descărcat."},
+{t:"f",c:"praet",h:"haben|wir|praet",s:"Wir {hatten} heute viel Spaß.",ro:"Ne-am distrat mult azi."},
+{t:"f",c:"praet modal",h:"können|er|praet",s:"Leon {konnte} den Motor nicht finden.",ro:"Leon n-a putut găsi motorul."},
+{t:"f",c:"praet modal",h:"müssen|ich|praet",s:"Ich {musste} den Hub neu starten.",ro:"A trebuit să repornesc hub-ul."},
+{t:"f",c:"praet",h:"sein|du|praet",s:"{Warst} du letzte Woche krank?",ro:"Ai fost bolnav săptămâna trecută?"},
+{t:"f",c:"praet ihr",h:"sein|ihr|praet",s:"{Wart} ihr schon einmal im Technikmuseum?",ro:"Ați fost vreodată la muzeul tehnicii?"},
+{t:"f",c:"praet sie",h:"sein|sie|praet",s:"Die Kinder {waren} heute sehr müde.",ro:"Copiii au fost foarte obosiți azi."},
+{t:"f",c:"praet sie",h:"sein|er|praet",s:"Ihr Sohn {war} heute sehr konzentriert.",ro:"Fiul dumneavoastră a fost foarte concentrat azi."},
+{t:"f",c:"praet",h:"haben|wir|praet",s:"Wir {hatten} keine Batterien mehr.",ro:"Nu mai aveam baterii."},
+{t:"f",c:"praet",h:"haben|du|praet",s:"{Hattest} du ein Problem mit dem Tablet?",ro:"Ai avut o problemă cu tableta?"},
+{t:"f",c:"praet modal sie",h:"wollen|er|praet",s:"Emma {wollte} unbedingt den Kran bauen.",ro:"Emma voia neapărat să construiască macaraua."},
+{t:"f",c:"praet modal sie",h:"dürfen|sie|praet",s:"Am Ende {durften} die Kinder mit den Robotern spielen.",ro:"La final, copiii au avut voie să se joace cu roboții."},
+{t:"f",c:"praet modal sie",h:"können|ich|praet",s:"Ich {konnte} Sie leider nicht erreichen.",ro:"Din păcate nu v-am putut contacta."},
+{t:"f",c:"praet modal",h:"müssen|er|praet",s:"Paul {musste} heute früher gehen.",ro:"Paul a trebuit să plece mai devreme azi."},
+{t:"f",c:"praet modal sie",h:"sollen|ich|praet",s:"Ich {sollte} Ihnen dieses Formular geben.",ro:"Trebuia să vă dau acest formular."},
+{t:"f",c:"praet",h:"sein|er|praet",s:"Das Programm {war} zu lang.",ro:"Programul era prea lung."},
+{t:"f",c:"praet sie",h:"haben|er|praet",s:"Mia {hatte} heute leider Bauchschmerzen.",ro:"Mia a avut azi, din păcate, dureri de burtă."},
+{t:"f",c:"praet modal ihr",h:"können|ihr|praet",s:"{Konntet} ihr das Programm speichern?",ro:"Ați putut salva programul?"},
+{t:"f",c:"praet modal ihr",h:"müssen|ihr|praet",s:"{Musstet} ihr lange warten?",ro:"A trebuit să așteptați mult?"},
+{t:"f",c:"praet ihr",h:"sein|ihr|praet",s:"Ihr {wart} heute super!",ro:"Ați fost super azi!"},
+{t:"f",c:"praet irreg",h:"geben|er|praet",s:"In der Pause {gab} es Kekse.",ro:"În pauză au fost biscuiți.",e:"es gibt → es gab (Präteritum de la geben)."},
+{t:"f",c:"praet",h:"wissen|ich|praet",s:"Das {wusste} ich nicht.",ro:"Nu știam asta."},
+{t:"f",c:"praet",h:"sein|ich|praet",s:"Ich {war} gestern nicht im Club.",ro:"Ieri n-am fost la club."},
+{t:"f",c:"praet",h:"kommen|er|praet",s:"Leider {kam} der Bus zu spät.",ro:"Din păcate autobuzul a venit prea târziu."},
+
+/* ---------- Completare · Futur ---------- */
+{t:"f",c:"futur",h:"werden|wir|praes",s:"Nächste Woche {werden} wir einen Roboter-Hund bauen.",ro:"Săptămâna viitoare vom construi un câine-robot."},
+{t:"f",c:"futur sie",h:"werden|ich|praes",s:"Ich {werde} Ihnen morgen eine E-Mail schicken.",ro:"Vă voi trimite mâine un e-mail."},
+{t:"f",c:"futur irreg",h:"werden|du|praes",s:"Nächstes Mal {wirst} du den Sensor programmieren.",ro:"Data viitoare vei programa tu senzorul."},
+{t:"f",c:"futur irreg",h:"werden|er|praes",s:"Lena {wird} morgen ihr Programm zeigen.",ro:"Lena își va prezenta mâine programul."},
+{t:"f",c:"futur ihr",h:"werden|ihr|praes",s:"{Werdet} ihr nächste Woche alle da sein?",ro:"Veți fi toți aici săptămâna viitoare?"},
+{t:"f",c:"futur sie",h:"werden|sie|praes",s:"Die Kinder {werden} am Freitag ihre Roboter präsentieren.",ro:"Copiii își vor prezenta roboții vineri."},
+{t:"f",c:"futur sie",h:"werden|Sie|praes",s:"{Werden} Sie Ihr Kind abholen, oder fährt es mit dem Bus?",ro:"Vă veți lua copilul sau merge cu autobuzul?"},
+{t:"f",c:"futur ihr",h:"werden|ihr|praes",s:"Nächste Woche {werdet} ihr das Programm selbst schreiben.",ro:"Săptămâna viitoare veți scrie singuri programul."},
+{t:"f",c:"futur sie",h:"werden|wir|praes",s:"Wir {werden} Sie rechtzeitig informieren.",ro:"Vă vom informa din timp."},
+{t:"f",c:"futur",h:"bauen|wir|praes",s:"Morgen {bauen} wir einen Greifarm.",ro:"Mâine construim un braț de prindere.",e:"Cu „morgen” prezentul are deja sens de viitor – nu e nevoie de werden."},
+{t:"f",c:"futur sep",h:"anfangen|wir|praes",s:"Nächsten Dienstag {fangen} wir um 16 Uhr {an}.",ro:"Marțea viitoare începem la ora 16.",e:"Prezent cu sens de viitor („nächsten Dienstag”)."},
+{t:"f",c:"futur",h:"kommen|er|praes",s:"Gleich {kommt} deine Mama.",ro:"Imediat vine mama ta.",e:"„gleich” (imediat) + prezent = viitor apropiat."},
+{t:"f",c:"futur sep",h:"aufhören|wir|praes",s:"In fünf Minuten {hören} wir {auf}.",ro:"În cinci minute ne oprim."},
+{t:"f",c:"futur",h:"zeigen|ich|praes",s:"Gleich {zeige} ich euch ein Video.",ro:"Imediat vă arăt un video."},
+
+/* ---------- Completare · Modale ---------- */
+{t:"f",c:"modal",h:"dürfen|du|praes",s:"Du {darfst} jetzt den Roboter starten.",ro:"Acum ai voie să pornești robotul."},
+{t:"f",c:"modal",h:"dürfen|ich|praes",s:"{Darf} ich auf die Toilette gehen?",ro:"Pot să merg la toaletă?"},
+{t:"f",c:"modal",h:"können|er|praes",s:"Leon {kann} den Motor nicht anschließen.",ro:"Leon nu poate conecta motorul."},
+{t:"f",c:"modal",h:"können|du|praes",s:"{Kannst} du mir bitte helfen?",ro:"Mă poți ajuta, te rog?"},
+{t:"f",c:"modal",h:"müssen|wir|praes",s:"Wir {müssen} jetzt aufräumen.",ro:"Acum trebuie să strângem."},
+{t:"f",c:"modal",h:"müssen|du|praes",s:"Du {musst} den Hub zuerst einschalten.",ro:"Trebuie să pornești mai întâi hub-ul."},
+{t:"f",c:"modal",h:"sollen|ich|praes",s:"{Soll} ich den Hub ausschalten?",ro:"Să opresc hub-ul?"},
+{t:"f",c:"modal sie",h:"wollen|er|praes",s:"Mia {will} den Roboter selbst programmieren.",ro:"Mia vrea să programeze singură robotul."},
+{t:"f",c:"modal",h:"wollen|du|praes",s:"{Willst} du den Kran oder das Auto bauen?",ro:"Vrei să construiești macaraua sau mașina?"},
+{t:"f",c:"modal sie",h:"möchten|ich|praes",s:"Ich {möchte} Ihnen kurz etwas zeigen.",ro:"Aș vrea să vă arăt ceva pe scurt."},
+{t:"f",c:"modal",h:"möchten|er|praes",s:"Paul {möchte} mit Ben arbeiten.",ro:"Paul ar vrea să lucreze cu Ben.",e:"möchten: ich möchte, er möchte – la er NU se adaugă -t."},
+{t:"f",c:"modal",h:"dürfen|er|praes",s:"Man {darf} die kleinen Teile nicht in den Mund nehmen.",ro:"Nu ai voie să bagi piesele mici în gură.",e:"man → forma de er: man darf."},
+{t:"f",c:"modal",h:"können|ich|praes",s:"Ich {kann} das Kabel nicht finden.",ro:"Nu găsesc cablul."},
+{t:"f",c:"modal",h:"sollen|er|praes",s:"Wer {soll} anfangen?",ro:"Cine să înceapă?"},
+{t:"f",c:"modal",h:"müssen|er|praes",s:"Der Roboter {muss} genau auf der Linie fahren.",ro:"Robotul trebuie să meargă exact pe linie."},
+{t:"f",c:"modal sie",h:"wollen|sie|praes",s:"Die Kinder {wollen} heute draußen testen.",ro:"Copiii vor să testeze azi afară."},
+
+/* ---------- haben oder sein? ---------- */
+{t:"a",c:"perfekt",v:"kommen",s:"Mia {ist} mit dem Fahrrad gekommen.",o:"hat ist",ro:"Mia a venit cu bicicleta.",e:"kommen = deplasare → sein."},
+{t:"a",c:"perfekt",v:"bauen",s:"Wir {haben} einen Turm gebaut.",o:"haben sind",ro:"Am construit un turn."},
+{t:"a",c:"perfekt",v:"kaputtgehen",s:"Das Kabel {ist} kaputtgegangen.",o:"hat ist",ro:"Cablul s-a stricat.",e:"kaputtgehen = schimbare de stare → sein."},
+{t:"a",c:"perfekt",v:"testen",s:"Ich {habe} den Sensor getestet.",o:"habe bin",ro:"Am testat senzorul."},
+{t:"a",c:"perfekt",v:"gehen",s:"Lena {ist} schon gegangen.",o:"hat ist",ro:"Lena a plecat deja."},
+{t:"a",c:"perfekt ihr",v:"aufräumen",s:"Ihr {habt} super aufgeräumt!",o:"habt seid",ro:"Ați strâns super!"},
+{t:"a",c:"perfekt",v:"fahren",s:"Der Roboter {ist} über die Linie gefahren.",o:"hat ist",ro:"Robotul a trecut peste linie."},
+{t:"a",c:"perfekt",v:"bleiben",s:"Wir {sind} bis 17 Uhr geblieben.",o:"haben sind",ro:"Am rămas până la ora 17.",e:"bleiben folosește sein, deși nu e deplasare – excepție de reținut."},
+{t:"a",c:"perfekt",v:"vergessen",s:"Paul {hat} seine Jacke vergessen.",o:"hat ist",ro:"Paul și-a uitat geaca."},
+{t:"a",c:"perfekt",v:"aufstehen",s:"Alle {sind} aufgestanden.",o:"haben sind",ro:"Toți s-au ridicat."},
+{t:"a",c:"perfekt",v:"ausschalten",s:"Ich {habe} den Hub ausgeschaltet.",o:"habe bin",ro:"Am oprit hub-ul."},
+{t:"a",c:"perfekt",v:"kommen",s:"Ben {ist} heute zu spät gekommen.",o:"hat ist",ro:"Ben a venit azi prea târziu."},
+{t:"a",c:"perfekt sie",v:"programmieren",s:"Die Kinder {haben} viel programmiert.",o:"haben sind",ro:"Copiii au programat mult."},
+{t:"a",c:"perfekt sie",v:"sein",s:"Emma {ist} letzte Woche krank gewesen.",o:"hat ist",ro:"Emma a fost bolnavă săptămâna trecută.",e:"sein formează Perfekt tot cu sein: ist gewesen."},
+{t:"a",c:"perfekt sep",v:"anfangen",s:"Wir {haben} pünktlich angefangen.",o:"haben sind",ro:"Am început la timp.",e:"anfangen folosește haben (nu e deplasare): haben angefangen."},
+{t:"a",c:"perfekt",v:"funktionieren",s:"Das Programm {hat} funktioniert.",o:"hat ist",ro:"Programul a funcționat."},
+{t:"a",c:"perfekt sie",v:"fahren",s:"Ihr Sohn {ist} heute mit dem Bus gefahren.",o:"hat ist",ro:"Fiul dumneavoastră a mers azi cu autobuzul."},
+{t:"a",c:"perfekt",v:"fahren",x:1,s:"Mein Papa {hat} mich heute zum Club gefahren.",o:"hat ist",ro:"Tata m-a dus azi cu mașina la club.",e:"fahren cu obiect direct (mich) → haben. Fără obiect (deplasare) → sein."},
+{t:"a",c:"perfekt",v:"warten",s:"Wir {haben} lange gewartet.",o:"haben sind",ro:"Am așteptat mult."},
+{t:"a",c:"perfekt ihr",v:"sein",s:"Wo {seid} ihr gewesen?",o:"habt seid",ro:"Unde ați fost?"},
+{t:"a",c:"perfekt",v:"helfen",s:"Leon {hat} mir geholfen.",o:"hat ist",ro:"Leon m-a ajutat."},
+{t:"a",c:"perfekt",v:"verlieren",s:"Ich {habe} ein Teil verloren.",o:"habe bin",ro:"Am pierdut o piesă."},
+{t:"a",c:"perfekt sie",v:"gehen",s:"Die Kinder {sind} in den Garten gegangen.",o:"haben sind",ro:"Copiii au ieșit în grădină."},
+{t:"a",c:"perfekt sep",v:"mitbringen",s:"{Hast} du dein Tablet mitgebracht?",o:"Hast Bist",ro:"Ți-ai adus tableta?"},
+
+/* ---------- Ordinea cuvintelor ---------- */
+{t:"o",c:"modal sep",v:"müssen",s:"Wir müssen jetzt die_Teile aufräumen.",ro:"Acum trebuie să strângem piesele."},
+{t:"o",c:"modal",v:"können",s:"Kannst du mir bitte helfen?",ro:"Mă poți ajuta, te rog?"},
+{t:"o",c:"sep",v:"einschalten",s:"Ich schalte den_Hub ein.",ro:"Pornesc hub-ul."},
+{t:"o",c:"sep",v:"anfangen",s:"Wir fangen um_15_Uhr an.",ro:"Începem la ora 15."},
+{t:"o",c:"perfekt",v:"bauen",s:"Wir haben heute einen_Roboter gebaut.",ro:"Azi am construit un robot."},
+{t:"o",c:"perfekt sep",v:"anschließen",s:"Hast du den_Motor angeschlossen?",ro:"Ai conectat motorul?"},
+{t:"o",c:"modal sep ihr",v:"ausprobieren",s:"Ihr dürft jetzt die_Roboter ausprobieren.",ro:"Acum aveți voie să încercați roboții."},
+{t:"o",c:"imp ihr sep",v:"aufräumen",s:"Räumt bitte die_Teile auf!",alt:["Räumt die Teile bitte auf!"],ro:"Strângeți, vă rog, piesele!"},
+{t:"o",c:"perfekt sep",v:"kaputtgehen",s:"Der_Motor ist gestern kaputtgegangen.",ro:"Motorul s-a stricat ieri."},
+{t:"o",c:"modal sie sep",v:"abholen",s:"Können Sie Ihr_Kind um_17_Uhr abholen?",ro:"Vă puteți lua copilul la ora 17?"},
+{t:"o",c:"futur",v:"werden",s:"Nächste_Woche werden wir einen_Greifarm bauen.",ro:"Săptămâna viitoare vom construi un braț de prindere."},
+{t:"o",c:"modal sie",v:"möchten",s:"Ich möchte Ihnen das_Programm zeigen.",ro:"Aș vrea să vă arăt programul."},
+{t:"o",c:"modal",v:"müssen",s:"Du musst den_Hub zuerst laden.",alt:["Du musst zuerst den Hub laden."],ro:"Trebuie să încarci mai întâi hub-ul."},
+{t:"o",c:"perfekt",v:"kommen",s:"Mia ist mit_dem_Bus gekommen.",ro:"Mia a venit cu autobuzul."},
+{t:"o",c:"sep sie",v:"abholen",s:"Wann holen Sie Ihr_Kind ab?",ro:"Când vă luați copilul?"},
+{t:"o",c:"perfekt sep",v:"ausprobieren",s:"Ich habe das_Programm ausprobiert.",ro:"Am încercat programul."},
+{t:"o",c:"imp sie sep",v:"mitbringen",s:"Bringen Sie bitte eine_Trinkflasche mit.",alt:["Bringen Sie eine Trinkflasche bitte mit."],ro:"Vă rog să aduceți o sticlă de apă."},
+{t:"o",c:"modal sep",v:"auseinandernehmen",s:"Wir wollen den_Roboter auseinandernehmen.",ro:"Vrem să demontăm robotul."},
+{t:"o",c:"imp ihr sep",v:"zuhören",s:"Hört bitte gut zu!",ro:"Ascultați bine, vă rog!"},
+{t:"o",c:"praet modal",v:"können",s:"Leon konnte den_Fehler nicht finden.",ro:"Leon n-a putut găsi greșeala."},
+{t:"o",c:"perfekt sep ihr",v:"ausschalten",s:"Habt ihr die_Hubs ausgeschaltet?",ro:"Ați oprit hub-urile?"},
+{t:"o",c:"futur sie",v:"werden",s:"Ich werde Ihnen morgen die_Fotos schicken.",ro:"Vă voi trimite mâine pozele."},
+{t:"o",c:"modal ihr",v:"sollen",s:"Ihr sollt die_Kabel nicht ziehen.",ro:"Nu trebuie să trageți de cabluri."},
+{t:"o",c:"sep",v:"aufpassen",s:"Passt du bitte auf die_Teile auf?",ro:"Ai grijă, te rog, de piese?"},
+{t:"o",c:"perfekt",v:"sich setzen",s:"Die_Kinder haben sich schon gesetzt.",ro:"Copiii s-au așezat deja."},
+
+/* ---------- Transformare ---------- */
+{t:"t",c:"perfekt",v:"bauen",q:"Wir bauen einen Roboter.",k:"→ Perfekt",a:["Wir haben einen Roboter gebaut."],ro:"Am construit un robot."},
+{t:"t",c:"perfekt irreg",v:"nehmen",q:"Ich nehme das Kabel.",k:"→ Perfekt",a:["Ich habe das Kabel genommen."],ro:"Am luat cablul."},
+{t:"t",c:"perfekt sie",v:"kommen",q:"Mia kommt zu spät.",k:"→ Perfekt",a:["Mia ist zu spät gekommen."],ro:"Mia a venit prea târziu."},
+{t:"t",c:"perfekt sep",v:"anfangen",q:"Wir fangen um 15 Uhr an.",k:"→ Perfekt",a:["Wir haben um 15 Uhr angefangen."],ro:"Am început la ora 15."},
+{t:"t",c:"perfekt sep ihr",v:"aufräumen",q:"Ihr räumt die Teile auf.",k:"→ Perfekt",a:["Ihr habt die Teile aufgeräumt."],ro:"Ați strâns piesele."},
+{t:"t",c:"perfekt sep",v:"kaputtgehen",q:"Der Motor geht kaputt.",k:"→ Perfekt",a:["Der Motor ist kaputtgegangen."],ro:"Motorul s-a stricat."},
+{t:"t",c:"perfekt sep",v:"ausprobieren",q:"Wir probieren das Programm aus.",k:"→ Perfekt",a:["Wir haben das Programm ausprobiert."],ro:"Am încercat programul."},
+{t:"t",c:"perfekt",v:"bleiben",q:"Paul bleibt bis 17 Uhr.",k:"→ Perfekt",a:["Paul ist bis 17 Uhr geblieben."],ro:"Paul a rămas până la ora 17."},
+{t:"t",c:"perfekt",v:"erklären",q:"Ich erkläre die Aufgabe.",k:"→ Perfekt",a:["Ich habe die Aufgabe erklärt."],ro:"Am explicat sarcina."},
+{t:"t",c:"imp ihr irreg",v:"nehmen",q:"Nimm das Kabel!",k:"Imperativ du → ihr",a:["Nehmt das Kabel!"],ro:"Luați cablul!"},
+{t:"t",c:"imp ihr irreg",v:"geben",q:"Gib mir den Sensor!",k:"Imperativ du → ihr",a:["Gebt mir den Sensor!"],ro:"Dați-mi senzorul!"},
+{t:"t",c:"imp ihr sep",v:"aufräumen",q:"Räum bitte auf!",k:"Imperativ du → ihr",a:["Räumt bitte auf!"],ro:"Strângeți, vă rog!"},
+{t:"t",c:"imp ihr irreg",v:"sehen",q:"Sieh mal!",k:"Imperativ du → ihr",a:["Seht mal!"],ro:"Uitați-vă!"},
+{t:"t",c:"imp ihr",v:"sich setzen",q:"Setz dich!",k:"Imperativ du → ihr",a:["Setzt euch!"],ro:"Așezați-vă!"},
+{t:"t",c:"imp ihr irreg",v:"helfen",q:"Hilf Emma!",k:"Imperativ du → ihr",a:["Helft Emma!"],ro:"Ajutați-o pe Emma!"},
+{t:"t",c:"imp ihr irreg",v:"sein",q:"Sei leise!",k:"Imperativ du → ihr",a:["Seid leise!"],ro:"Fiți liniștiți!"},
+{t:"t",c:"imp ihr irreg",v:"lesen",q:"Lies die Anleitung!",k:"Imperativ du → ihr",a:["Lest die Anleitung!"],ro:"Citiți instrucțiunile!"},
+{t:"t",c:"imp ihr sep",v:"ausschalten",q:"Schalte den Hub aus!",k:"Imperativ du → ihr",a:["Schaltet den Hub aus!"],ro:"Opriți hub-ul!"},
+{t:"t",c:"sie modal",v:"können",q:"Kannst du dein Kind abholen?",k:"du → Sie (formal)",a:["Können Sie Ihr Kind abholen?"],ro:"Vă puteți lua copilul?"},
+{t:"t",c:"sie imp sep",v:"mitbringen",q:"Bring bitte eine Trinkflasche mit!",k:"du → Sie (formal)",a:["Bringen Sie bitte eine Trinkflasche mit!"],ro:"Vă rog să aduceți o sticlă de apă!"},
+{t:"t",c:"sie perfekt",v:"lesen",q:"Hast du die E-Mail gelesen?",k:"du → Sie (formal)",a:["Haben Sie die E-Mail gelesen?"],ro:"Ați citit e-mailul?"},
+{t:"t",c:"sie imp irreg",v:"nehmen",q:"Nimm bitte Platz!",k:"du → Sie (formal)",a:["Nehmen Sie bitte Platz!"],ro:"Luați loc, vă rog!"},
+{t:"t",c:"sie irreg",v:"wissen",q:"Weißt du, wann dein Sohn kommt?",k:"du → Sie (formal)",a:["Wissen Sie, wann Ihr Sohn kommt?"],ro:"Știți când vine fiul dumneavoastră?"},
+{t:"t",c:"sie modal",v:"dürfen",q:"Du darfst gern zuschauen.",k:"du → Sie (formal)",a:["Sie dürfen gern zuschauen."],ro:"Puteți să vă uitați fără grijă."},
+{t:"t",c:"sie irreg",v:"sehen",q:"Siehst du das Programm?",k:"du → Sie (formal)",a:["Sehen Sie das Programm?"],ro:"Vedeți programul?"},
+{t:"t",c:"futur",v:"werden",q:"Wir bauen einen Greifarm.",k:"→ Futur I (werden)",a:["Wir werden einen Greifarm bauen."],ro:"Vom construi un braț de prindere."},
+{t:"t",c:"futur",v:"werden",q:"Du programmierst den Sensor.",k:"→ Futur I (werden)",a:["Du wirst den Sensor programmieren."],ro:"Vei programa senzorul."},
+{t:"t",c:"futur sep ihr",v:"werden",q:"Ihr räumt die Tablets auf.",k:"→ Futur I (werden)",a:["Ihr werdet die Tablets aufräumen."],ro:"Veți strânge tabletele."},
+{t:"t",c:"praet",v:"sein",q:"Der Hub ist leer.",k:"→ Präteritum",a:["Der Hub war leer."],ro:"Hub-ul era descărcat."},
+{t:"t",c:"praet modal",v:"müssen",q:"Ich muss den Hub neu starten.",k:"→ Präteritum",a:["Ich musste den Hub neu starten."],ro:"A trebuit să repornesc hub-ul."},
+{t:"t",c:"praet",v:"haben",q:"Wir haben keine Zeit.",k:"→ Präteritum",a:["Wir hatten keine Zeit."],ro:"Nu aveam timp."},
+{t:"t",c:"praet modal",v:"können",q:"Leon kann das nicht.",k:"→ Präteritum",a:["Leon konnte das nicht."],ro:"Leon nu putea asta."},
+{t:"t",c:"modal sep ihr",v:"müssen",q:"Ihr schaltet den Hub ein.",k:"+ müssen",a:["Ihr müsst den Hub einschalten."],ro:"Trebuie să porniți hub-ul."},
+{t:"t",c:"modal",v:"können",q:"Ich helfe dir.",k:"+ können",a:["Ich kann dir helfen."],ro:"Te pot ajuta."},
+{t:"t",c:"modal sep",v:"dürfen",q:"Wir probieren den Roboter aus.",k:"+ dürfen",a:["Wir dürfen den Roboter ausprobieren."],ro:"Avem voie să încercăm robotul."},
+
+/* ---------- Situație ---------- */
+{t:"s",c:"imp ihr sep",v:"ausschalten",q:"Le spui copiilor să închidă hub-ul.",a:["Schaltet den Hub aus!","Schaltet bitte den Hub aus!","Schaltet den Hub bitte aus!","Schaltet die Hubs aus!"],m:["schaltet aus"]},
+{t:"s",c:"imp irreg",v:"nehmen",q:"Îi spui lui Leon să ia cablul.",a:["Leon, nimm das Kabel!","Nimm das Kabel!","Leon, nimm bitte das Kabel!","Nimm bitte das Kabel, Leon!"],m:["nimm"]},
+{t:"s",c:"imp ihr sep",v:"aufräumen",q:"Le spui copiilor să strângă piesele.",a:["Räumt die Teile auf!","Räumt bitte die Teile auf!","Räumt die Teile bitte auf!"],m:["räumt auf"]},
+{t:"s",c:"sie sep",v:"abholen",q:"O rogi (formal) pe o mamă să-și ia copilul la ora 17.",a:["Holen Sie Ihr Kind bitte um 17 Uhr ab.","Bitte holen Sie Ihr Kind um 17 Uhr ab.","Können Sie Ihr Kind bitte um 17 Uhr abholen?"],m:["holen sie ab","können sie abholen"]},
+{t:"s",c:"imp",v:"sich setzen",q:"Îi spui unui copil să se așeze.",a:["Setz dich!","Setz dich bitte!","Setze dich!"],m:["setz dich","setze dich"]},
+{t:"s",c:"imp ihr sep",v:"zuhören",q:"Le spui copiilor să asculte.",a:["Hört zu!","Hört bitte zu!","Hört mal zu!"],m:["hört zu"]},
+{t:"s",c:"modal",v:"können",q:"Îl întrebi pe un copil dacă te poate ajuta.",a:["Kannst du mir helfen?","Kannst du mir bitte helfen?"],m:["kannst helfen"]},
+{t:"s",c:"modal ihr sep",v:"müssen",q:"Le spui copiilor că trebuie să înceapă acum.",a:["Ihr müsst jetzt anfangen.","Jetzt müsst ihr anfangen."],m:["müsst anfangen"]},
+{t:"s",c:"perfekt sie",v:"bauen",q:"Le spui părinților că azi copiii au construit un robot.",a:["Heute haben die Kinder einen Roboter gebaut.","Die Kinder haben heute einen Roboter gebaut."],m:["haben gebaut"]},
+{t:"s",c:"perfekt sep sie",v:"kaputtgehen",q:"Îi spui unui tată că motorul s-a stricat.",a:["Der Motor ist kaputtgegangen.","Leider ist der Motor kaputtgegangen."],m:["ist kaputtgegangen"]},
+{t:"s",c:"futur",v:"werden",q:"Anunți copiii că săptămâna viitoare veți construi un câine-robot.",a:["Nächste Woche werden wir einen Roboter-Hund bauen.","Wir werden nächste Woche einen Roboter-Hund bauen.","Nächste Woche bauen wir einen Roboter-Hund."],m:["werden bauen","bauen wir"]},
+{t:"s",c:"imp sie sep",v:"mitbringen",q:"Îi spui (formal) unei mame să aducă o sticlă de apă.",a:["Bringen Sie bitte eine Trinkflasche mit.","Bitte bringen Sie eine Trinkflasche mit."],m:["bringen sie mit"]},
+{t:"s",c:"irreg",v:"sehen",q:"Îl întrebi pe un copil dacă vede greșeala.",a:["Siehst du den Fehler?"],m:["siehst"]},
+{t:"s",c:"imp irreg",v:"geben",q:"Îi spui lui Paul să-i dea senzorul Miei.",a:["Paul, gib Mia den Sensor!","Gib Mia den Sensor!","Paul, gib Mia bitte den Sensor!","Gib Mia bitte den Sensor!"],m:["gib"]},
+{t:"s",c:"imp ihr sep",v:"aufpassen",q:"Le spui copiilor să aibă grijă de piesele mici.",a:["Passt auf die kleinen Teile auf!","Passt bitte auf die kleinen Teile auf!"],m:["passt auf"]},
+{t:"s",c:"modal ihr sep",v:"dürfen",q:"Le spui copiilor că acum au voie să încerce programul.",a:["Ihr dürft jetzt das Programm ausprobieren.","Jetzt dürft ihr das Programm ausprobieren."],m:["dürft ausprobieren"]},
+{t:"s",c:"perfekt ihr sep",v:"aufräumen",q:"Îi întrebi pe copii dacă au strâns deja.",a:["Habt ihr schon aufgeräumt?"],m:["habt aufgeräumt"]},
+{t:"s",c:"perfekt sie irreg",v:"helfen",q:"Îi spui (formal) unei mame că fiica ei i-a ajutat azi pe ceilalți copii.",a:["Ihre Tochter hat heute den anderen Kindern geholfen.","Ihre Tochter hat heute anderen Kindern geholfen."],m:["hat geholfen"]},
+{t:"s",c:"praet",v:"sein",q:"Îi explici unui tată că hub-ul era descărcat (Präteritum).",a:["Der Hub war leer.","Leider war der Hub leer."],m:["war"]},
+{t:"s",c:"praet modal sie",v:"können",q:"Le spui părinților (formal) că ieri nu i-ai putut suna (Präteritum).",a:["Ich konnte Sie gestern leider nicht anrufen.","Leider konnte ich Sie gestern nicht anrufen.","Ich konnte Sie gestern nicht anrufen."],m:["konnte"]},
+{t:"s",c:"imp irreg",v:"lesen",q:"Îi spui unui copil să citească instrucțiunile de montaj.",a:["Lies die Bauanleitung!","Lies bitte die Bauanleitung!"],m:["lies"]},
+{t:"s",c:"imp ihr sep",v:"einschalten",q:"Le spui copiilor să pornească hub-urile.",a:["Schaltet die Hubs ein!","Schaltet bitte die Hubs ein!"],m:["schaltet ein"]},
+{t:"s",c:"modal sie",v:"möchten",q:"Îl întrebi pe un părinte (formal) dacă dorește să vadă robotul.",a:["Möchten Sie den Roboter sehen?"],m:["möchten sie sehen"]},
+{t:"s",c:"modal sep",v:"müssen",q:"Îi spui unui copil că trebuie să conecteze motorul la portul A.",a:["Du musst den Motor an Port A anschließen."],m:["musst anschließen"]},
+{t:"s",c:"imp ihr sep",v:"anziehen",q:"Le spui copiilor să-și pună gecile, au venit părinții.",a:["Zieht eure Jacken an, eure Eltern sind da!","Zieht euch die Jacken an, eure Eltern sind da!"],m:["zieht an"]},
+{t:"s",c:"imp irreg",v:"vergessen",q:"Îi spui unui copil să nu-și uite sticla de apă.",a:["Vergiss deine Trinkflasche nicht!"],m:["vergiss"]},
+{t:"s",c:"futur sie",v:"werden",q:"Le spui părinților (formal) că le vei trimite mâine pozele (cu werden).",a:["Ich werde Ihnen morgen die Fotos schicken.","Wir werden Ihnen morgen die Fotos schicken."],m:["werde schicken","werden schicken"]},
+{t:"s",c:"perfekt ihr",v:"sehen",q:"Îi întrebi pe copii dacă au văzut robotul lui Ben.",a:["Habt ihr den Roboter von Ben gesehen?","Habt ihr Bens Roboter gesehen?"],m:["habt gesehen"]},
+{t:"s",c:"imp sie",v:"warten",q:"Îi rogi (formal) pe părinți să aștepte puțin.",a:["Warten Sie bitte kurz.","Bitte warten Sie kurz.","Warten Sie bitte einen Moment."],m:["warten sie"]},
+{t:"s",c:"ihr irreg",v:"nehmen",q:"Îi întrebi pe copii dacă iau ei cutia verde.",a:["Nehmt ihr die grüne Kiste?"],m:["nehmt ihr"]}
+]
+};
+
+/* =====================================================================
+   LOGICA APLICAȚIEI
+   ===================================================================== */
+const V = DATA.verbs;
+const PERS = ["ich","du","er/sie/es","wir","ihr","sie/Sie"];
+const PSPEAK = ["ich","du","er","wir","ihr","sie"];
+const PCODE = {ich:0,du:1,er:2,wir:3,ihr:4,sie:5,Sie:5};
+const PLABEL = {ich:"ich",du:"du",er:"er/sie/es",wir:"wir",ihr:"ihr",sie:"sie (ei/ele)",Sie:"Sie (formal)"};
+const IMPCODE = {du:0,ihr:1,Sie:2};
+const IMPLABEL = ["du","ihr","Sie"];
+const REFL = ["mich","dich","sich","uns","euch","sich"];
+const REFL_IMP = ["dich","euch","sich"];
+const AUXF = {haben:"habe hast hat haben habt haben".split(" "), sein:"bin bist ist sind seid sind".split(" ")};
+const WERD = "werde wirst wird werden werdet werden".split(" ");
+const TNAME = {praes:"Präsens",praet:"Präteritum",perf:"Perfekt",fut:"Futur I",imp:"Imperativ"};
+const CATS = [["ihr","ihr"],["sie","Sie / sie"],["irreg","Neregulate"],["imp","Imperativ"],["perfekt","Perfekt"],["praet","Präteritum"],["futur","Futur"],["sep","Separabile"],["modal","Modale"]];
+const CATN = Object.fromEntries(CATS.concat([["alt","Altele"],["weak","Greșelile mele"]]));
+const TYPES = [["f","Completare"],["c","Conjugare"],["t","Transformare"],["a","haben / sein"],["o","Ordinea cuvintelor"],["s","Situație"]];
+const TYPEN = Object.fromEntries(TYPES);
+const RULES = {
+  praes:"Präsens regulat: rădăcina + -e, -st, -t, -en, -t, -en (ich baue, du baust, er baut, wir bauen, ihr baut, sie bauen). Rădăcină în -t/-d → -est, -et (du wartest, er findet).",
+  ihr:"La ihr (voi) verbul primește -t: ihr baut, ihr nehmt. Verbele neregulate NU schimbă vocala la ihr (ihr nehmt, ihr fahrt, ihr helft). Rădăcină în -t/-d → -et (ihr wartet, ihr findet).",
+  sie:"Sie (formal, cu majusculă) și sie (ei/ele) au forma infinitivului: Sie nehmen, die Kinder nehmen. sie (ea, singular) = ca er: sie nimmt. Ihr/Ihre cu majusculă = al dumneavoastră.",
+  irreg:"Multe verbe tari schimbă vocala DOAR la du și er/sie/es: e → i (nehmen → nimmst), e → ie (sehen → siehst), a → ä (fahren → fährt). La ich, wir, ihr, sie/Sie rămân ca infinitivul.",
+  imp:"Imperativ: du = rădăcina, fără -st și fără „du” (Bau! Nimm!); ihr = forma de ihr fără „ihr” (Baut! Nehmt!); Sie = infinitiv + Sie (Bauen Sie!). e → i rămâne la du (Nimm! Gib! Lies!), dar a → ä dispare (Fahr!). Prefixul separabil merge la final (Räumt auf!).",
+  perfekt:"Perfekt = haben/sein conjugat + participiu la final. sein pentru deplasare/schimbare de stare (kommen, gehen, fahren, aufstehen, kaputtgehen) plus sein și bleiben; restul cu haben. Fără ge-: verbele în -ieren și cele cu be-, er-, ver- (programmiert, erklärt, verloren). Separabile: ge- la mijloc (aufgeräumt, angefangen).",
+  praet:"În vorbire, Präteritum se folosește mai ales la sein, haben și modale: war, hatte, konnte, musste, wollte, durfte, sollte. ich și er au aceeași formă (ich war, er war); modalele pierd umlautul (können → konnte).",
+  futur:"Futur I = werden conjugat (werde, wirst, wird, werden, werdet, werden) + infinitiv la final: Wir werden einen Roboter bauen. Cu un cuvânt de timp (morgen, gleich, nächste Woche) se folosește des prezentul cu sens de viitor.",
+  sep:"Verbele separabile: în propoziția principală prefixul (an-, auf-, aus-, ein-, mit-, zu-, ab-…) merge la final: Ich räume auf. După un modal sau werden rămân întregi, la final: Ich muss aufräumen. Perfekt: ge- la mijloc (aufgeräumt).",
+  modal:"Modale: ich și er au aceeași formă, fără terminație, și altă vocală la singular (können → kann, dürfen → darf, müssen → muss, wollen → will). Verbul principal stă la final, la infinitiv: Ihr dürft jetzt spielen."
+};
+
+/* ---------- utilitare ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const alts = s => s.split("/");
+const infOf = k => k.replace(/^sich /, "");
+function hash(s){ let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function norm(s){ return String(s).normalize("NFC").toLowerCase().replace(/[.,!?;:„“”"«»‚‘’…()]/g, " ").replace(/\s+/g, " ").trim(); }
+function fold(s){ return norm(s).replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss"); }
+function tokens(s){ return norm(s).split(/[^a-zäöüß0-9-]+/).filter(Boolean); }
+function cmp(user, accepted){
+  const u = norm(user);
+  if (!u) return {ok:false, empty:true};
+  for (const a of accepted) if (norm(a) === u) return {ok:true};
+  const fu = fold(user);
+  for (const a of accepted) if (fold(a) === fu) return {ok:true, warn:true};
+  return {ok:false};
+}
+function subseq(hay, need){ let i = 0; for (const t of hay){ if (t === need[i]) i++; if (i === need.length) return true; } return need.length === 0; }
+
+/* ---------- conjugare ---------- */
+function form(key, t, p){
+  const v = V[key]; if (!v) return null;
+  if (t === "praes" || t === "praet"){
+    const src = t === "praes" ? v.pr : v.pt; if (!src) return null;
+    const f = src.split(" ")[p]; if (!f) return null;
+    return alts(f).map(b => [b, v.refl ? REFL[p] : "", v.sep || ""].filter(Boolean).join(" "));
+  }
+  if (t === "perf"){ if (!v.pp) return null; return [[(v.aux === "sein" ? AUXF.sein : AUXF.haben)[p], v.refl ? REFL[p] : "", v.pp].filter(Boolean).join(" ")]; }
+  if (t === "fut"){ if (v.modal || key === "werden") return null; return [[WERD[p], v.refl ? REFL[p] : "", infOf(key)].filter(Boolean).join(" ")]; }
+  if (t === "imp"){ if (!v.imp) return null; return alts(v.imp[p]).map(b => [b, v.refl ? REFL_IMP[p] : "", v.sep || ""].filter(Boolean).join(" ")); }
+  return null;
+}
+function verbSummary(key){
+  const v = V[key]; if (!v) return "";
+  const f = (t, p) => { const r = form(key, t, p); return r ? r[0] : "—"; };
+  let s = `<b>${esc(key)}</b> (${esc(v.ro)}): ich ${esc(f("praes",0))}, du ${esc(f("praes",1))}, er ${esc(f("praes",2))}, ihr ${esc(f("praes",4))}`;
+  if (v.pt) s += ` · Prät.: er ${esc(f("praet",2))}`;
+  if (v.pp) s += ` · Perfekt: er ${esc(f("perf",2))}`;
+  if (v.imp) s += ` · Imp.: ${[0,1,2].map(i => esc(form(key,"imp",i)[0]) + "!").join(" ")}`;
+  if (v.n) s += `<br><i>${esc(v.n)}</i>`;
+  return s;
+}
+
+/* ---------- pregătirea exercițiilor ---------- */
+const EX = DATA.exercises.map(x => {
+  const o = Object.assign({}, x);
+  o.c = (x.c || "").split(" ").filter(Boolean);
+  if (x.t === "f"){ const [k, p, t] = x.h.split("|"); o.key = k; o.pp = p; o.tense = t; o.v = [k]; }
+  else o.v = [].concat(x.v || []);
+  o.id = x.t + ":" + hash(x.t + "|" + (x.s || x.q) + "|" + (x.k || ""));
+  return o;
+});
+const CONJ = [];
+function mkConj(key, t, p){
+  const v = V[key], imp = t === "imp", c = [];
+  if (t === "perf") c.push("perfekt"); if (t === "praet") c.push("praet"); if (t === "fut") c.push("futur"); if (imp) c.push("imp");
+  if ((!imp && p === 4) || (imp && p === 1)) c.push("ihr");
+  if ((!imp && p === 5) || (imp && p === 2)) c.push("sie");
+  if (v.irr && ((t === "praes" && (p === 1 || p === 2)) || (imp && p === 0))) c.push("irreg");
+  if (v.sep) c.push("sep");
+  if (v.modal) c.push("modal");
+  return {t:"c", id:`c:${key}:${t}:${p}`, key, tense:t, p, c, v:[key]};
+}
+for (const key in V){
+  const v = V[key], persons = v.only3 ? [2,5] : [0,1,2,3,4,5];
+  for (const t of ["praes","praet","perf","fut"]){
+    if (t === "praet" && !v.ptf) continue;
+    if (t === "perf" && v.modal) continue;
+    for (const p of persons) if (form(key, t, p)) CONJ.push(mkConj(key, t, p));
+  }
+  if (v.imp) for (const p of [0,1,2]) CONJ.push(mkConj(key, "imp", p));
+}
+const BY_ID = {}; EX.concat(CONJ).forEach(x => BY_ID[x.id] = x);
+
+/* ---------- stare + localStorage ---------- */
+const LS_KEY = "verbenTrainer.v1";
+function freshState(){ return {v:1, items:{}, verbs:{}, cats:{}, types:{}, q:0, total:{r:0,w:0}, set:{cats:[], types:[]}}; }
+let S = (() => { try { const x = JSON.parse(localStorage.getItem(LS_KEY)); if (x && x.v === 1) return Object.assign(freshState(), x); } catch(e){} return freshState(); })();
+function save(){ try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){} }
+const sess = {r:0, w:0, streak:0};
+let current = null, answered = false, recent = [], retry = [], lastFocus = null, orderState = null;
+
+/* ---------- repetare (spaced repetition simplu, tip Leitner) ---------- */
+const BOXW = [10, 6, 3, 1.6, 0.8, 0.4];
+function itemW(id){ const it = S.items[id]; return it ? BOXW[Math.min(it.b, 5)] : 4; }
+function verbF(vs){ let m = 0; for (const k of vs){ const s = S.verbs[k]; if (s) m = Math.max(m, s.tr || 0); } return 1 + Math.min(m, 4) * 0.6; }
+function isWeak(x){ const it = S.items[x.id]; return (it && it.w > 0 && it.b < 3) || x.v.some(k => (S.verbs[k] && S.verbs[k].tr || 0) >= 1); }
+function matches(x){
+  const types = S.set.types, cats = S.set.cats.filter(c => c !== "weak"), weak = S.set.cats.includes("weak");
+  if (types.length && !types.includes(x.t)) return false;
+  if (weak && !isWeak(x)) return false;
+  if (cats.length && !x.c.some(c => cats.includes(c))) return false;
+  return true;
+}
+function wpick(arr, wf){ let tot = 0; const ws = arr.map(a => { const w = wf(a); tot += w; return w; }); let r = Math.random() * tot; for (let i = 0; i < arr.length; i++){ r -= ws[i]; if (r <= 0) return arr[i]; } return arr[arr.length - 1]; }
+function pick(){
+  S.q++;
+  for (let i = 0; i < retry.length; i++){
+    if (retry[i].at <= S.q){ const it = BY_ID[retry[i].id]; retry.splice(i, 1); i--; if (it && matches(it) && (!current || it.id !== current.id)) return it; }
+  }
+  const sp = EX.filter(matches), cp = CONJ.filter(matches);
+  if (!sp.length && !cp.length) return null;
+  let group;
+  if (!sp.length) group = cp; else if (!cp.length) group = sp;
+  else { const share = S.set.types.length ? 1 / S.set.types.length : 0.25; group = Math.random() < share ? cp : sp; }
+  const avoid = new Set(recent);
+  let cand = group.filter(x => !avoid.has(x.id)); if (!cand.length) cand = group;
+  return wpick(cand, x => itemW(x.id) * verbF(x.v));
+}
+function record(x, ok){
+  const isNew = !S.items[x.id];
+  const it = S.items[x.id] || (S.items[x.id] = {b:0, r:0, w:0});
+  if (ok){ it.r++; it.b = isNew ? 2 : Math.min(5, it.b + 1); }
+  else { it.w++; it.b = 0; retry.push({id:x.id, at:S.q + 3 + Math.floor(Math.random() * 3)}); }
+  for (const k of x.v){ const s = S.verbs[k] || (S.verbs[k] = {r:0, w:0, tr:0}); if (ok){ s.r++; s.tr = Math.max(0, s.tr * 0.7 - 0.05); } else { s.w++; s.tr += 1; } }
+  for (const c of (x.c.length ? x.c : ["alt"])){ const s = S.cats[c] || (S.cats[c] = {r:0, w:0}); ok ? s.r++ : s.w++; }
+  const ty = S.types[x.t] || (S.types[x.t] = {r:0, w:0}); ok ? ty.r++ : ty.w++;
+  ok ? S.total.r++ : S.total.w++;
+  ok ? (sess.r++, sess.streak++) : (sess.w++, sess.streak = 0);
+  save();
+}
+
+/* ---------- pronunție ---------- */
+const canSpeak = "speechSynthesis" in window;
+let deVoice = null;
+function pickVoice(){ if (!canSpeak) return; const vs = speechSynthesis.getVoices(); deVoice = vs.find(v => v.lang === "de-DE" && /anna|helena|petra|google/i.test(v.name)) || vs.find(v => (v.lang || "").toLowerCase().startsWith("de")) || null; }
+if (canSpeak){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text){
+  if (!canSpeak) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = "de-DE"; if (deVoice) u.voice = deVoice; u.rate = 0.92;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- filtre ---------- */
+function renderFilters(){
+  const cats = S.set.cats, types = S.set.types;
+  $("#catChips").innerHTML = `<button class="chip ${cats.length ? "" : "on"}" data-cat="">Amestecat</button>` +
+    CATS.map(([k, n]) => `<button class="chip ${cats.includes(k) ? "on" : ""}" data-cat="${k}">${n}</button>`).join("") +
+    `<button class="chip ${cats.includes("weak") ? "on" : ""}" data-cat="weak">★ Greșelile mele</button>`;
+  $("#typeChips").innerHTML = `<button class="chip ${types.length ? "" : "on"}" data-type="">Toate</button>` +
+    TYPES.map(([k, n]) => `<button class="chip ${types.includes(k) ? "on" : ""}" data-type="${k}">${n}</button>`).join("");
+  const cs = cats.length ? cats.map(c => CATN[c]).join(", ") : "Amestecat";
+  const ts = types.length ? types.map(t => TYPEN[t]).join(", ") : "toate tipurile";
+  $("#filterSum").textContent = `· ${cs} · ${ts}`;
+}
+function toggle(list, k){ const i = list.indexOf(k); i >= 0 ? list.splice(i, 1) : list.push(k); }
+$("#catChips").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; const k = b.dataset.cat; k ? toggle(S.set.cats, k) : (S.set.cats = []); save(); renderFilters(); next(); });
+$("#typeChips").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if (!b) return; const k = b.dataset.type; k ? toggle(S.set.types, k) : (S.set.types = []); save(); renderFilters(); next(); });
+
+function renderSession(){
+  const tot = sess.r + sess.w;
+  $("#session").innerHTML = `<span>Sesiune: <b>${sess.r}</b> ✓ · <b>${sess.w}</b> ✗${tot ? ` (${Math.round(sess.r / tot * 100)}%)` : ""}</span><span>Serie: <b>${sess.streak}</b></span><span>De repetat: <b>${retry.length}</b></span>`;
+}
+
+/* ---------- randarea întrebării ---------- */
+const UML = `<div class="uml" id="uml">${["ä","ö","ü","ß"].map(c => `<button type="button" tabindex="-1" data-ch="${c}">${c}</button>`).join("")}</div>`;
+function parseGaps(s){ const parts = []; let last = 0; s.replace(/\{([^}]+)\}/g, (m, g, i) => { parts.push({txt:s.slice(last, i)}); parts.push({gap:g.split("|")}); last = i + m.length; }); parts.push({txt:s.slice(last)}); return parts; }
+function fillSentence(s, mark){ return parseGaps(s).map(p => p.gap ? (mark ? `<mark>${esc(p.gap[0])}</mark>` : p.gap[0]) : (mark ? esc(p.txt) : p.txt)).join(""); }
+function hintFill(x){
+  if (x.tense === "imp") return `<b>${esc(x.key)}</b> · Imperativ (${esc(x.pp)})`;
+  return `<b>${esc(x.key)}</b> · ${esc(PLABEL[x.pp] || x.pp)} · ${TNAME[x.tense]}`;
+}
+function roToggle(x){ return x.ro ? `<button class="ro-toggle" type="button" data-ro>Arată traducerea</button><div class="ro" id="roLine" hidden>🇷🇴 ${esc(x.ro)}</div>` : ""; }
+
+function next(){ current = pick(); renderQ(); }
+function renderQ(){
+  const card = $("#card"); answered = false; orderState = null; renderSession();
+  const x = current;
+  if (!x){
+    const weak = S.set.cats.includes("weak");
+    card.innerHTML = `<div class="empty">${weak ? "Nu ai încă greșeli de repetat aici 🎉<br>Alege alte filtre sau exersează amestecat." : "Nu există exerciții pentru combinația asta de filtre.<br>Alege alt tip sau altă categorie."}</div>`;
+    return;
+  }
+  recent.push(x.id); if (recent.length > 14) recent.shift();
+  let h = `<div class="qhead"><span class="qtype">${TYPEN[x.t]}</span>${x.c.map(c => `<span class="tag">${CATN[c]}</span>`).join("")}</div>`;
+  if (x.t === "f"){
+    h += `<p class="instr">Completează forma corectă a verbului:</p><div class="sent">` + parseGaps(x.s).map((p, i) => {
+      if (!p.gap) return esc(p.txt);
+      const w = Math.max(4, Math.max(...p.gap.map(g => g.length)) + 2);
+      return `<input class="gap" data-g="${i}" style="width:${w}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="gol">`;
+    }).join("") + `</div><div class="hint">${hintFill(x)}</div>${roToggle(x)}${UML}`;
+  } else if (x.t === "c"){
+    const v = V[x.key], imp = x.tense === "imp";
+    const person = imp ? IMPLABEL[x.p] : PERS[x.p];
+    h += `<div class="conj"><div class="cverb">${esc(x.key)}</div><div class="cro">${esc(v.ro)}</div><div class="cmeta"><span class="pill">${esc(person)}</span><span class="pill t">${TNAME[x.tense]}</span></div></div>
+      <input class="full" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${imp ? "ex.: Nimm! / Nehmt! / Nehmen Sie!" : "forma verbului (pronumele e opțional)"}">${UML}`;
+  } else if (x.t === "t"){
+    h += `<p class="instr">Transformă propoziția:</p><div class="srcbox">${esc(x.q)}</div><div class="task">${esc(x.k)}</div>
+      <input class="full" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Scrie propoziția întreagă">${UML}`;
+  } else if (x.t === "s"){
+    h += `<p class="instr">Ce spui în germană?</p><div class="situ">${esc(x.q)}</div>
+      <input class="full" id="ans" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Scrie fraza în germană">${UML}`;
+  } else if (x.t === "a"){
+    const m = x.s.match(/^(.*)\{([^}]+)\}(.*)$/);
+    h += `<p class="instr">haben sau sein?</p><div class="sent">${esc(m[1])}<span class="slot" id="slot">___</span>${esc(m[3])}</div>${roToggle(x)}
+      <div class="choices">${shuffle(x.o.split(" ")).map(o => `<button class="choice" data-opt="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  } else if (x.t === "o"){
+    const body = x.s.replace(/[.!?]$/, ""), punct = x.s.slice(body.length);
+    const toks = body.split(" ").map(t => t.replace(/_/g, " "));
+    let order = shuffle(toks.map((t, i) => i)); let guard = 0;
+    while (toks.length > 1 && order.every((v, i) => toks[v] === toks[i]) && guard++ < 10) order = shuffle(order);
+    orderState = {toks, punct, pool:order, chosen:[]};
+    h += `<p class="instr">Pune cuvintele în ordinea corectă:</p><div class="ro">🇷🇴 ${esc(x.ro)}</div>
+      <div class="ord-ans" id="ordA"></div><div class="ord-pool" id="ordP"></div>`;
+  }
+  h += `<div class="actions" id="actions">
+      <button class="btn grow" id="checkBtn">Verifică</button>
+      <button class="btn ghost" id="skipBtn">Nu știu</button>
+    </div><div class="fb" id="fb" hidden></div>`;
+  card.innerHTML = h;
+  if (x.t === "a") $("#checkBtn").hidden = true;
+  if (x.t === "o") drawOrder();
+  const first = $(".gap, #ans", card);
+  if (first){ lastFocus = first; setTimeout(() => first.focus({preventScroll:true}), 30); }
+}
+function drawOrder(){
+  const o = orderState, done = answered;
+  $("#ordA").innerHTML = o.chosen.map((ti, i) => `<button class="tok" data-a="${i}" ${done ? "disabled" : ""}>${esc(o.toks[ti])}</button>`).join("") + (o.chosen.length ? `<span class="punct">${esc(o.punct)}</span>` : `<span class="muted" style="font-size:.9rem">Atinge cuvintele de mai jos…</span>`);
+  $("#ordP").innerHTML = o.pool.map((ti, i) => `<button class="tok" data-p="${i}" ${done ? "disabled" : ""}>${esc(o.toks[ti])}</button>`).join("");
+}
+
+/* ---------- verificare ---------- */
+function stripPron(s){ return s.replace(/^\s*(er\/sie\/es|ich|du|er|sie|es|wir|ihr|man)\s+/i, ""); }
+function check(giveUp){
+  if (answered || !current) return;
+  const x = current; let ok = false, warn = false, verbOnly = false, yours = "", correct = "", full = "";
+  if (x.t === "f"){
+    const parts = parseGaps(x.s).filter(p => p.gap), inputs = $$(".gap");
+    if (!giveUp && inputs.every(i => !i.value.trim())){ inputs[0].focus(); return; }
+    ok = true;
+    inputs.forEach((inp, i) => {
+      const r = giveUp ? {ok:false} : cmp(inp.value, parts[i].gap);
+      inp.classList.add(r.ok ? (r.warn ? "warn" : "ok") : "bad"); inp.readOnly = true;
+      if (!r.ok) ok = false; if (r.warn) warn = true;
+    });
+    yours = inputs.map(i => i.value.trim() || "—").join(" … ");
+    correct = fillSentence(x.s, true); full = fillSentence(x.s, false);
+  } else if (x.t === "c"){
+    const inp = $("#ans"), val = inp.value;
+    if (!giveUp && !val.trim()){ inp.focus(); return; }
+    const acc = form(x.key, x.tense, x.p), imp = x.tense === "imp";
+    const r = giveUp ? {ok:false} : cmp(imp ? val : stripPron(val), acc);
+    ok = r.ok; warn = !!r.warn; yours = val;
+    inp.classList.add(ok ? (warn ? "warn" : "ok") : "bad"); inp.readOnly = true;
+    const shown = imp ? acc.map(a => a + "!") : acc.map(a => `${PERS[x.p]} ${a}`);
+    correct = `<mark>${esc(shown[0])}</mark>` + (shown.length > 1 ? ` <span class="muted">(sau: ${shown.slice(1).map(esc).join(", ")})</span>` : "");
+    full = imp ? acc[0] + "!" : `${PSPEAK[x.p]} ${acc[0]}`;
+  } else if (x.t === "t" || x.t === "s"){
+    const inp = $("#ans"), val = inp.value;
+    if (!giveUp && !val.trim()){ inp.focus(); return; }
+    let r = giveUp ? {ok:false} : cmp(val, x.a);
+    if (!r.ok && !giveUp && x.t === "s"){
+      const ut = tokens(val), uf = ut.map(t => fold(t));
+      for (const m of x.m){ const need = m.split(" ");
+        if (subseq(ut, need)){ r = {ok:true}; verbOnly = true; break; }
+        if (subseq(uf, need.map(t => fold(t)))){ r = {ok:true, warn:true}; verbOnly = true; break; } }
+    }
+    ok = r.ok; warn = !!r.warn; yours = val;
+    inp.classList.add(ok ? (warn ? "warn" : "ok") : "bad"); inp.readOnly = true;
+    correct = `<mark>${esc(x.a[0])}</mark>`; full = x.a[0];
+  } else if (x.t === "a"){
+    // la haben/sein, „Verifică” e ascuns; aici ajungem doar prin „Nu știu”
+    const ans = x.s.match(/\{([^}]+)\}/)[1];
+    full = x.s.replace(/[{}]/g, ""); correct = esc(x.s).replace(/\{([^}]+)\}/, "<mark>$1</mark>");
+    $$(".choice").forEach(b => { b.disabled = true; if (b.dataset.opt === ans) b.classList.add("ok"); });
+    $("#slot").textContent = ans;
+  } else if (x.t === "o"){
+    const o = orderState;
+    if (!giveUp && o.chosen.length < o.toks.length) return;
+    const built = o.chosen.map(i => o.toks[i]).join(" ");
+    const acc = [o.toks.join(" ")].concat((x.alt || []).map(a => a.replace(/[.!?]$/, "")));
+    ok = !giveUp && acc.some(a => norm(a) === norm(built));
+    yours = built + o.punct;
+    $("#ordA").classList.add(ok ? "ok" : "bad");
+    correct = `<mark>${esc(x.s.replace(/_/g, " "))}</mark>`; full = x.s.replace(/_/g, " ");
+  }
+  finish(ok, warn, verbOnly, yours, correct, full);
+}
+function chooseAux(btn){
+  if (answered) return;
+  const x = current, ans = x.s.match(/\{([^}]+)\}/)[1], pickd = btn.dataset.opt, ok = pickd === ans;
+  $$(".choice").forEach(b => { b.disabled = true; if (b.dataset.opt === ans) b.classList.add("ok"); else if (b === btn) b.classList.add("bad"); });
+  $("#slot").textContent = ans;
+  finish(ok, false, false, pickd, esc(x.s).replace(/\{([^}]+)\}/, "<mark>$1</mark>"), x.s.replace(/[{}]/g, ""));
+}
+function ruleFor(x){
+  let k;
+  if (x.t === "c"){
+    k = {perf:"perfekt", praet:"praet", fut:"futur", imp:"imp"}[x.tense];
+    if (!k){ const v = V[x.key]; k = v.modal ? "modal" : (v.irr && (x.p === 1 || x.p === 2)) ? "irreg" : x.p === 4 ? "ihr" : x.p === 5 ? "sie" : v.sep ? "sep" : "praes"; }
+  } else k = x.c[0] || "praes";
+  return RULES[k] || RULES.praes;
+}
+function finish(ok, warn, verbOnly, yours, correct, full){
+  answered = true;
+  const x = current;
+  record(x, ok);
+  let h = `<div class="verdict">${ok ? (verbOnly ? "✓ Forma verbului e corectă!" : "✓ Corect!") : "✗ Nu chiar"}</div>`;
+  if (warn) h += `<div class="warnline">⚠ Acceptat, dar scrie cu ä / ö / ü / ß (nu ae / oe / ue / ss).</div>`;
+  if (!ok && yours) h += `<p class="yours">Răspunsul tău: <s>${esc(yours)}</s></p>`;
+  if (!ok || warn || verbOnly || x.t !== "c") h += `<p>${verbOnly ? "Model: " : (ok ? "" : "Corect: ")}${correct}</p>`;
+  if (!ok && x.t === "s") h += `<p class="muted">Verbul verificat: <b>${esc(x.m[0].split(" ").join(" … "))}</b></p>`;
+  if (verbOnly) h += `<p class="muted" style="font-size:.88rem">Restul propoziției poate diferi de model – aici verific forma verbului.</p>`;
+  if (x.ro && x.t !== "o") h += `<p class="ro">🇷🇴 ${esc(x.ro)}</p>`;
+  const why = [];
+  if (x.e) why.push(`<div>💡 ${esc(x.e)}</div>`);
+  for (const k of x.v.filter((k, i, a) => a.indexOf(k) === i)) if (V[k]) why.push(`<div>${verbSummary(k)}</div>`);
+  why.push(`<div class="rule">📘 ${esc(ruleFor(x))}</div>`);
+  h += `<details class="why" ${ok ? "" : "open"}><summary>De ce?</summary>${why.join("")}</details>`;
+  const fb = $("#fb"); fb.className = "fb " + (ok ? "ok" : "bad"); fb.innerHTML = h; fb.hidden = false;
+  const uml = $("#uml"); if (uml) uml.hidden = true;
+  const rl = $("#roLine"); if (rl) rl.hidden = true; const rt = $("[data-ro]"); if (rt) rt.hidden = true;
+  $("#actions").innerHTML = `<button class="btn grow" id="nextBtn">Următorul →</button>` + (canSpeak ? `<button class="btn sec" id="speakBtn" data-say="${esc(full)}">🔊 Ascultă</button>` : "");
+  if (x.t === "o") drawOrder();
+  renderSession();
+  setTimeout(() => { const nb = $("#nextBtn"); if (nb) nb.focus({preventScroll:true}); fb.scrollIntoView({block:"nearest", behavior:"smooth"}); }, 30);
+}
+
+/* ---------- evenimente pe card ---------- */
+$("#card").addEventListener("click", e => {
+  const t = e.target;
+  if (t.closest("#checkBtn")) return check(false);
+  if (t.closest("#skipBtn")) return check(true);
+  if (t.closest("#nextBtn")) return next();
+  const sb = t.closest("#speakBtn"); if (sb) return speak(sb.dataset.say);
+  const ch = t.closest(".choice"); if (ch) return chooseAux(ch);
+  if (t.closest("[data-ro]")){ const rl = $("#roLine"); rl.hidden = !rl.hidden; t.textContent = rl.hidden ? "Arată traducerea" : "Ascunde traducerea"; return; }
+  if (orderState && !answered){
+    const a = t.closest("[data-a]"), p = t.closest("[data-p]");
+    if (p){ const i = +p.dataset.p; orderState.chosen.push(orderState.pool[i]); orderState.pool.splice(i, 1); drawOrder(); }
+    else if (a){ const i = +a.dataset.a; orderState.pool.push(orderState.chosen[i]); orderState.chosen.splice(i, 1); drawOrder(); }
+  }
+});
+$("#card").addEventListener("pointerdown", e => { if (e.target.closest("#uml button")) e.preventDefault(); });
+$("#card").addEventListener("click", e => {
+  const b = e.target.closest("#uml button"); if (!b) return;
+  const inp = lastFocus && document.body.contains(lastFocus) ? lastFocus : $(".gap, #ans"); if (!inp || inp.readOnly) return;
+  const s = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? inp.value.length;
+  inp.value = inp.value.slice(0, s) + b.dataset.ch + inp.value.slice(en);
+  inp.focus(); inp.setSelectionRange(s + 1, s + 1);
+});
+$("#card").addEventListener("focusin", e => { if (e.target.matches(".gap, #ans")) lastFocus = e.target; });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || $("#tab-ex").hidden) return;
+  if (e.target.closest && e.target.closest("button") && !e.target.closest("#nextBtn")) return;
+  if (answered){ e.preventDefault(); next(); return; }
+  if (e.target.matches && e.target.matches(".gap, #ans")){
+    e.preventDefault();
+    const gaps = $$(".gap"), i = gaps.indexOf(e.target);
+    if (i >= 0 && i < gaps.length - 1 && !gaps[i + 1].value){ gaps[i + 1].focus(); return; }
+    check(false);
+  } else if (current && current.t === "o" && orderState && orderState.pool.length === 0){ e.preventDefault(); check(false); }
+});
+
+/* ---------- referință ---------- */
+let refKey = "nehmen";
+function renderRefList(){
+  const q = norm($("#refSearch").value);
+  const keys = Object.keys(V).sort((a, b) => infOf(a).localeCompare(infOf(b), "de"));
+  const shown = keys.filter(k => !q || norm(k).includes(q) || norm(V[k].ro).includes(q) || fold(k).includes(fold(q)));
+  $("#vlist").innerHTML = shown.map(k => `<button class="chip ${k === refKey ? "on" : ""}" data-v="${esc(k)}">${esc(k)}</button>`).join("") || `<span class="muted">Niciun verb găsit.</span>`;
+}
+function renderRefDetail(){
+  const k = refKey, v = V[k]; if (!v) return;
+  const badges = [];
+  if (v.irr) badges.push(`<span class="badge w">neregulat la du/er</span>`);
+  if (v.sep) badges.push(`<span class="badge">separabil (${esc(v.sep)}-)</span>`);
+  if (v.refl) badges.push(`<span class="badge">reflexiv</span>`);
+  if (v.modal) badges.push(`<span class="badge">modal</span>`);
+  badges.push(`<span class="badge ${v.aux === "sein" ? "w" : ""}">Perfekt cu ${v.aux}</span>`);
+  const block = (title, rows) => `<div class="tblock"><h3>${title}</h3><table>${rows.map(([p, f, say]) => `<tr><td>${esc(p)}</td><td class="${f !== "—" ? "f" : ""}" ${f !== "—" ? `data-say="${esc(say)}"` : ""}>${esc(f)}</td></tr>`).join("")}</table></div>`;
+  const tense = t => block(TNAME[t], PERS.map((p, i) => { const f = form(k, t, i); return [p, f ? f.join(" / ") : "—", f ? `${PSPEAK[i]} ${f[0]}` : ""]; }));
+  let h = `<h2>${esc(k)}</h2><div class="sub">${esc(v.ro)}</div><div class="badges">${badges.join("")}</div>`;
+  if (v.n) h += `<div class="note">${esc(v.n)}</div>`;
+  if (v.modal && v.pp) h += `<div class="note">Perfekt „hat ${esc(v.pp)}” doar fără alt verb. Cu alt verb: hat … machen ${esc(infOf(k))} (dublu infinitiv). În vorbire se preferă Präteritum.</div>`;
+  h += `<div class="tgrid">${tense("praes")}${tense("praet")}${tense("perf")}${tense("fut")}`;
+  h += v.imp ? block("Imperativ", [0,1,2].map(i => { const f = form(k, "imp", i); return [IMPLABEL[i], f.map(x => x + "!").join(" / "), f[0] + "!"]; })) : block("Imperativ", [["—", "fără imperativ uzual", ""]]);
+  h += `</div>${canSpeak ? `<div class="speakhint">🔊 Atinge o formă ca s-o auzi.</div>` : ""}`;
+  $("#vdetail").innerHTML = h;
+}
+$("#refSearch").addEventListener("input", renderRefList);
+$("#vlist").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; refKey = b.dataset.v; renderRefList(); renderRefDetail(); if (window.innerWidth < 700) $("#vdetail").scrollIntoView({behavior:"smooth", block:"start"}); });
+$("#vdetail").addEventListener("click", e => { const c = e.target.closest("[data-say]"); if (c && c.dataset.say) speak(c.dataset.say); });
+
+/* ---------- statistici ---------- */
+function pct(s){ const n = s.r + s.w; return n ? Math.round(s.r / n * 100) : null; }
+function barRow(label, s, action){
+  const p = pct(s), n = s.r + s.w;
+  const cls = p === null ? "" : p >= 80 ? "" : p >= 60 ? "mid" : "low";
+  return `<div class="srow">${action ? `<button data-practice="${action}">${esc(label)}</button>` : `<span>${esc(label)}</span>`}<div class="bar"><i class="${cls}" style="width:${p ?? 0}%"></i></div><span class="n">${p === null ? "—" : p + "%"} <small>(${n})</small></span></div>`;
+}
+function renderStats(){
+  const tot = S.total.r + S.total.w;
+  const learned = Object.values(S.items).filter(i => i.b >= 3).length;
+  const toRepeat = Object.values(S.items).filter(i => i.w > 0 && i.b < 3).length;
+  let h = `<div class="kpis"><div class="kpi"><b>${tot}</b><span>răspunsuri</span></div><div class="kpi"><b>${tot ? Math.round(S.total.r / tot * 100) + "%" : "—"}</b><span>corecte</span></div><div class="kpi"><b>${toRepeat}</b><span>de repetat</span></div></div>`;
+  const rows = CATS.map(([k, n]) => ({k, n, s:S.cats[k] || {r:0, w:0}}));
+  const tried = rows.filter(r => r.s.r + r.s.w >= 3).sort((a, b) => pct(a.s) - pct(b.s));
+  if (tried.length) h += `<div class="worst">Cel mai slab îți iese: ${esc(tried[0].n)} (${pct(tried[0].s)}%). Atinge categoria ca s-o exersezi.</div>`;
+  else h += `<div class="sect muted">Răspunde la câteva exerciții și aici vei vedea ce categorie îți iese cel mai prost.</div>`;
+  const sorted = rows.slice().sort((a, b) => { const pa = pct(a.s), pb = pct(b.s); if (pa === null && pb === null) return 0; if (pa === null) return 1; if (pb === null) return -1; return pa - pb; });
+  h += `<div class="sect"><h3>Pe categorii</h3>${sorted.map(r => barRow(r.n, r.s, "cat:" + r.k)).join("")}</div>`;
+  h += `<div class="sect"><h3>Pe tipuri de exerciții</h3>${TYPES.map(([k, n]) => barRow(n, S.types[k] || {r:0, w:0}, "type:" + k)).join("")}</div>`;
+  const vb = Object.entries(S.verbs).filter(([k, s]) => s.w > 0 && V[k]).sort((a, b) => (b[1].tr - a[1].tr) || (b[1].w - a[1].w)).slice(0, 12);
+  h += `<div class="sect"><h3>Verbe problematice</h3>${vb.length ? vb.map(([k, s]) => barRow(k, s, "verb:" + k)).join("") + `<div style="margin-top:10px"><button class="btn sec" data-practice="cat:weak">★ Exersează greșelile mele</button></div>` : `<p class="muted">Încă nicio greșeală. 💪</p>`}</div>`;
+  h += `<div class="sect"><h3>Învățate</h3><p class="muted">${learned} exerciții stăpânite (răspuns corect de mai multe ori la rând) din ${EX.length + CONJ.length}.</p><button class="btn ghost" id="resetBtn">Șterge progresul</button></div>`;
+  $("#stats").innerHTML = h;
+}
+$("#stats").addEventListener("click", e => {
+  if (e.target.closest("#resetBtn")){ if (confirm("Ștergi tot progresul și statisticile? Nu se poate anula.")){ const set = S.set; S = freshState(); S.set = set; retry = []; save(); renderStats(); } return; }
+  const b = e.target.closest("[data-practice]"); if (!b) return;
+  const [kind, val] = b.dataset.practice.split(":");
+  if (kind === "cat"){ S.set.cats = [val]; S.set.types = []; }
+  if (kind === "type"){ S.set.types = [val]; S.set.cats = []; }
+  if (kind === "verb"){ refKey = val; showTab("ref"); return; }
+  save(); renderFilters(); showTab("ex"); next();
+});
+
+/* ---------- taburi ---------- */
+function showTab(t){
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  $("#tab-ex").hidden = t !== "ex"; $("#tab-ref").hidden = t !== "ref"; $("#tab-st").hidden = t !== "st";
+  if (t === "ref"){ renderRefList(); renderRefDetail(); }
+  if (t === "st") renderStats();
+  window.scrollTo(0, 0);
+}
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) showTab(b.dataset.tab); });
+
+/* ---------- PWA: instalare + offline ---------- */
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; $("#installBtn").hidden = false; });
+$("#installBtn").addEventListener("click", async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice.catch(() => {}); deferredPrompt = null; $("#installBtn").hidden = true; });
+window.addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
+function footer(msg){
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
+  $("#foot").innerHTML = `${msg}${ios ? " · Pe iPhone: Safari → Partajează → „Adaugă pe ecranul principal”." : ""} · ${Object.keys(V).length} verbe, ${EX.length} propoziții-exercițiu.`;
+}
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  footer("Se pregătește modul offline…");
+  navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => footer("✓ Funcționează și offline")).catch(() => footer("Modul offline nu e disponibil în acest browser"));
+} else {
+  footer(location.protocol === "file:" ? "Deschis ca fișier local: totul merge, dar instalarea ca aplicație și modul offline cer o adresă http(s)" : "Browserul nu suportă modul offline");
+}
+
+/* ---------- start ---------- */
+renderFilters();
+next();
+</script>
+</body>
+</html>
