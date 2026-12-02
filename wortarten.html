@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ro">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wortarten-Trainer</title>
-<meta name="description" content="Învață diferența dintre Nomen, Verb și Adjektiv în germană">
+<meta name="description" content="Nomen, Verb und Adjektiv erkennen: lernen, üben und testen">
 <meta name="theme-color" content="#0e7490">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -20,7 +20,7 @@
   --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
+  :root{
     --bg:#0f141a; --surface:#18202a; --surface2:#1d2631; --text:#e7ebf0; --muted:#9aa5b4; --line:#2b3644;
     --primary:#2aa7c4; --primary-ink:#06222b; --primary-soft:#14323d;
     --ok:#56c97f; --ok-soft:#14301f; --bad:#ff8a80; --bad-soft:#3a1a18; --warn:#f3c24f; --warn-soft:#3a2e10;
@@ -33,13 +33,16 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
+body:not(.show-ro) .tr{display:none!important}
 .top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
-.top-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.05rem}
 .logo{width:30px;height:30px;border-radius:9px;background:var(--primary);color:var(--primary-ink);display:grid;place-items:center;font-weight:800}
 .tabs{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;margin-left:auto}
-.tab{border:0;background:transparent;border-radius:9px;padding:7px 12px;font-weight:600;font-size:.92rem;color:var(--muted)}
+.tab{border:0;background:transparent;border-radius:9px;padding:7px 10px;font-weight:600;font-size:.9rem;color:var(--muted)}
 .tab[aria-selected="true"]{background:var(--primary);color:var(--primary-ink)}
+.rotoggle{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:5px 9px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.rotoggle[aria-pressed="true"]{background:var(--warn-soft);color:var(--warn);border-color:transparent}
 main{max-width:760px;margin:0 auto;padding:16px 16px calc(48px + env(safe-area-inset-bottom))}
 h1{font-size:1.4rem;margin:0 0 6px}
 h2{font-size:1.15rem;margin:22px 0 8px}
@@ -47,7 +50,7 @@ p{margin:6px 0}
 .muted{color:var(--muted)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px}
 
-/* Farben der Wortarten */
+/* Wortart-Farben */
 .c-n{--c:var(--n);--cs:var(--n-soft)} .c-v{--c:var(--v);--cs:var(--v-soft)} .c-a{--c:var(--a);--cs:var(--a-soft)}
 .tag{display:inline-block;border-radius:8px;padding:1px 9px;font-weight:700;background:var(--cs);color:var(--c)}
 .wcard{border-left:7px solid var(--c)}
@@ -57,22 +60,26 @@ p{margin:6px 0}
 .ex span{background:var(--cs);color:var(--c);border-radius:999px;padding:3px 12px;font-weight:700}
 .probe{background:var(--cs);border-radius:12px;padding:10px 14px;margin-top:10px}
 .probe b{color:var(--c)}
-.hand{font-size:1.25rem}
 .hl{border-radius:6px;padding:0 5px;font-weight:700;background:var(--cs);color:var(--c)}
+.tr{color:var(--warn);font-size:.92rem;font-style:italic}
 
-/* Quiz */
+/* Chips, Buttons */
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-weight:600;font-size:.92rem}
 .chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.btn{border:0;background:var(--primary);color:var(--primary-ink);border-radius:12px;padding:11px 18px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 14px}
 .bar i{display:block;height:100%;background:var(--primary);width:0;transition:width .25s}
 .qhead{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}
+
+/* Wörter-Quiz */
 .word{font-size:2.4rem;font-weight:800;text-align:center;margin:14px 0 2px;letter-spacing:.2px}
 .word button{border:0;background:transparent;font-size:1.4rem;vertical-align:middle;padding:4px 8px}
-.ro{text-align:center;color:var(--muted);margin-bottom:14px}
+.trw{text-align:center;margin-bottom:14px;min-height:1.4em}
 .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.choice{border:2px solid var(--c);background:var(--cs);color:var(--c);border-radius:14px;padding:14px 6px;font-weight:800;font-size:1.05rem;display:flex;flex-direction:column;align-items:center;gap:2px}
-.choice small{font-weight:600;font-size:.78rem;color:var(--muted)}
+.choice{border:2px solid var(--c);background:var(--cs);color:var(--c);border-radius:14px;padding:14px 6px;font-weight:800;font-size:1.05rem}
 .choice:disabled{cursor:default}
 .choice.dim{opacity:.35}
 .choice.right{outline:4px solid var(--ok)}
@@ -81,48 +88,68 @@ p{margin:6px 0}
 .fb.ok{background:var(--ok-soft);color:var(--ok)}
 .fb.no{background:var(--bad-soft);color:var(--bad)}
 .fb .why{color:var(--text);margin-top:4px;font-weight:400}
-.btn{border:0;background:var(--primary);color:var(--primary-ink);border-radius:12px;padding:11px 18px;font-weight:700}
-.btn.ghost{background:transparent;color:var(--primary);border:1px solid var(--primary)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .hint{margin-top:12px;background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:.95rem}
-.hint b{color:inherit}
 .score{font-size:3rem;font-weight:800;text-align:center;color:var(--primary);margin:8px 0}
 .review{list-style:none;padding:0;margin:10px 0}
 .review li{border-top:1px solid var(--line);padding:8px 0}
 
 /* Satz-Detektiv */
 .legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--muted)}
-.sent{display:flex;flex-wrap:wrap;gap:8px 6px;font-size:1.5rem;line-height:1.2;margin:18px 0 8px;align-items:center}
+.sent{display:flex;flex-wrap:wrap;gap:8px 6px;font-size:1.5rem;line-height:1.2;margin:16px 0 8px;align-items:center}
 .sent .fw{color:var(--muted);padding:6px 2px}
+.sent .punct{margin-left:-6px;padding-left:0}
 .tok{border:2px dashed var(--line);background:var(--surface);border-radius:10px;padding:5px 10px;font-weight:600;font-size:inherit;min-width:44px}
 .tok[data-s="n"]{--c:var(--n);--cs:var(--n-soft)} .tok[data-s="v"]{--c:var(--v);--cs:var(--v-soft)} .tok[data-s="a"]{--c:var(--a);--cs:var(--a-soft)}
 .tok[data-s]{border:2px solid var(--c);background:var(--cs);color:var(--c);font-weight:800}
 .tok.good{outline:3px solid var(--ok)}
 .tok.bad{outline:3px solid var(--bad)}
 .corr{font-size:.8rem;display:block;font-weight:700;line-height:1.1}
+
+/* Tests */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.tbtn{border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:12px;text-align:left;font-weight:700}
+.tbtn small{display:block;font-weight:500;color:var(--muted)}
+.note{display:inline-block;border-radius:8px;padding:0 8px;font-weight:800;background:var(--primary-soft);color:var(--primary)}
+.aufg{margin-top:20px}
+.aufg h2{margin:0 0 2px;font-size:1.1rem}
+.tq{border-top:1px solid var(--line);padding:12px 0}
+.qtext{font-size:1.1rem;margin-bottom:8px}
+.gap{border-bottom:3px solid var(--primary);padding:0 14px}
+.topts{display:flex;flex-wrap:wrap;gap:8px}
+.topt{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:7px 14px;font-weight:700}
+.topt.c-n,.topt.c-v,.topt.c-a{border-color:var(--c);color:var(--c);background:var(--cs)}
+.topt[aria-pressed="true"]{border-color:var(--primary);background:var(--primary);color:var(--primary-ink)}
+.topt.right{outline:4px solid var(--ok)}
+.topt.wrong{outline:4px solid var(--bad)}
+.topt:disabled{cursor:default}
+.twhy{margin-top:8px;background:var(--bad-soft);border-radius:10px;padding:8px 12px;font-size:.95rem}
+.pts{float:right;color:var(--muted);font-size:.9rem;font-weight:600}
+.big-note{font-size:3.4rem;font-weight:800;color:var(--primary);text-align:center;line-height:1.1}
 footer{max-width:760px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:.85rem;text-align:center}
-@media (max-width:420px){.word{font-size:2rem}.tab{padding:7px 9px;font-size:.86rem}.brand small{display:none}}
+@media (max-width:480px){.word{font-size:2rem}.tab{padding:7px 7px;font-size:.8rem}.brand small{display:none}.tabs{margin-left:0;order:3;width:100%;justify-content:space-between}.rotoggle{margin-left:auto}}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-inner">
   <div class="brand"><span class="logo">W</span><span>Wortarten <small class="muted">· Nomen, Verb, Adjektiv</small></span></div>
+  <button class="rotoggle" id="roBtn" aria-pressed="false" title="Rumänische Übersetzungen ein/aus">🇷🇴 RO</button>
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-tab="learn">📘 Învață</button>
-    <button class="tab" role="tab" data-tab="words">🎯 Cuvinte</button>
-    <button class="tab" role="tab" data-tab="sents">🔍 Propoziții</button>
+    <button class="tab" role="tab" data-tab="learn">📘 Lernen</button>
+    <button class="tab" role="tab" data-tab="words">🎯 Wörter</button>
+    <button class="tab" role="tab" data-tab="sents">🔍 Sätze</button>
+    <button class="tab" role="tab" data-tab="tests">📝 Tests</button>
   </div>
 </div></header>
 <main id="main"></main>
-<footer>Culori: <span class="tag c-n" style="--c:var(--n);--cs:var(--n-soft)">Nomen</span> <span class="tag" style="--c:var(--v);--cs:var(--v-soft)">Verb</span> <span class="tag" style="--c:var(--a);--cs:var(--a-soft)">Adjektiv</span></footer>
+<footer>Farben: <span class="tag c-n">Nomen</span> <span class="tag c-v">Verb</span> <span class="tag c-a">Adjektiv</span></footer>
 
 <script>
 "use strict";
 /* ---------- Daten ---------- */
 const KIND = {
-  n:{de:"Nomen", alt:"Namenwort", ro:"substantiv", cls:"c-n", emoji:"🔴"},
-  v:{de:"Verb",  alt:"Tunwort",   ro:"verb",        cls:"c-v", emoji:"🔵"},
-  a:{de:"Adjektiv", alt:"Wiewort", ro:"adjectiv",    cls:"c-a", emoji:"🟢"}
+  n:{de:"Nomen",    alt:"Namenwort", cls:"c-n", emoji:"🔴"},
+  v:{de:"Verb",     alt:"Tunwort",   cls:"c-v", emoji:"🔵"},
+  a:{de:"Adjektiv", alt:"Wiewort",   cls:"c-a", emoji:"🟢"}
 };
 // Nomen: [Artikel, Wort, rumänisch]
 const NOUNS = [
@@ -132,7 +159,7 @@ const NOUNS = [
  ["der","Baum","copac"],["die","Mutter","mamă"],["das","Auto","mașină"],["der","Garten","grădină"],["die","Pizza","pizza"],
  ["der","Apfel","măr"],["die","Hose","pantaloni"],["das","Fenster","fereastră"],["der","Regen","ploaie"],["die","Stunde","oră"],["das","Spiel","joc"]
 ];
-// Verb: [Infinitiv, er-Form, rumänisch]
+// Verb: [Grundform, er-Form, rumänisch]
 const VERBS = [
  ["laufen","läuft","a alerga"],["spielen","spielt","a se juca"],["lesen","liest","a citi"],["schreiben","schreibt","a scrie"],["essen","isst","a mânca"],
  ["trinken","trinkt","a bea"],["schlafen","schläft","a dormi"],["springen","springt","a sări"],["bauen","baut","a construi"],["lachen","lacht","a râde"],
@@ -149,28 +176,28 @@ const ADJS = [
  ["leicht","leichter","ușor"],["dunkel","dunkler","întunecat"],["hell","heller","luminos"],["gesund","gesünder","sănătos"],["klug","klüger","deștept"],
  ["stark","stärker","puternic"],["lang","länger","lung"],["glücklich","glücklicher","fericit"],["traurig","trauriger","trist"]
 ];
-// Fallen: gleiche Wortfamilie / Verb als Nomen. [Wort, Art, Übersetzung, Erklärung]
+// Fallen: [Wort, Wortart, rumänisch, Erklärung]
 const TRAPS = [
- ["das Essen","n","mâncarea","Vine din verbul «essen», dar aici ai «das» în față → este Nomen (de aceea se scrie cu E mare)."],
- ["das Lachen","n","râsul","Vine din «lachen», dar cu «das» în față este Nomen. Verbul ar fi «er lacht»."],
- ["das Lesen","n","cititul","«das Lesen» = cititul (un lucru, o activitate) → Nomen. Verbul este «lesen»: er liest."],
- ["der Tanz","n","dansul","«der Tanz» are der în față → Nomen. Verbul este «tanzen»: er tanzt."],
- ["tanzen","v","a dansa","Spui «er tanzt» → Verb. Nu are der/die/das în față."],
- ["der Schlaf","n","somnul","«der Schlaf» → Nomen. Verbul: «schlafen» (er schläft)."],
- ["die Arbeit","n","munca","«die Arbeit» → Nomen. Verbul: «arbeiten» (er arbeitet)."],
- ["arbeiten","v","a munci","«er arbeitet» → Verb."],
- ["die Kälte","n","frigul","«die Kälte» (frigul) → Nomen. Adjectivul este «kalt»."],
- ["der Mut","n","curajul","«der Mut» → Nomen. Adjectivul este «mutig»: mutiger."],
- ["die Größe","n","mărimea","«die Größe» → Nomen. Adjectivul este «groß»: größer."],
- ["die Freundschaft","n","prietenia","«die Freundschaft» → Nomen. Adjectivul este «freundlich»."],
- ["der Freund","n","prietenul","«der Freund» → Nomen. «freundlich» (prietenos) este Adjektiv."],
- ["die Freude","n","bucuria","«die Freude» → Nomen. «fröhlich» este Adjektiv; «sich freuen» este Verb."],
- ["das Spiel","n","jocul","«das Spiel» → Nomen. «spielen» (er spielt) este Verb."],
- ["der Lauf","n","alergarea","«der Lauf» → Nomen. «laufen» (er läuft) este Verb."],
- ["die Kleinen","n","cei mici","«die Kleinen» = copiii mici: cu «die» în față și literă mare → Nomen (adjectivul «klein» a devenit substantiv)."],
- ["die Rechnung","n","factura","«die Rechnung» → Nomen. Verbul: «rechnen»."]
+ ["das Essen","n","mâncarea","Es kommt von «essen», aber mit «das» davor ist es ein Nomen. Das Verb wäre «er isst»."],
+ ["das Lachen","n","râsul","Es kommt von «lachen», aber mit «das» davor ist es ein Nomen. Das Verb wäre «er lacht»."],
+ ["das Lesen","n","cititul","«das Lesen» ist ein Nomen (mit «das» davor). Das Verb ist «lesen»: er liest."],
+ ["der Tanz","n","dansul","«der Tanz» hat «der» davor: Nomen. Das Verb ist «tanzen»: er tanzt."],
+ ["tanzen","v","a dansa","Du kannst «er tanzt» sagen: Verb. Es hat kein der/die/das davor."],
+ ["der Schlaf","n","somnul","«der Schlaf» ist ein Nomen. Das Verb ist «schlafen»: er schläft."],
+ ["die Arbeit","n","munca","«die Arbeit» ist ein Nomen. Das Verb ist «arbeiten»: er arbeitet."],
+ ["arbeiten","v","a munci","«er arbeitet»: Verb."],
+ ["die Kälte","n","frigul","«die Kälte» ist ein Nomen. Das Adjektiv ist «kalt»."],
+ ["der Mut","n","curajul","«der Mut» ist ein Nomen. Das Adjektiv ist «mutig»: mutiger."],
+ ["die Größe","n","mărimea","«die Größe» ist ein Nomen. Das Adjektiv ist «groß»: größer."],
+ ["die Freundschaft","n","prietenia","«die Freundschaft» ist ein Nomen. Das Adjektiv ist «freundlich»."],
+ ["der Freund","n","prietenul","«der Freund» ist ein Nomen. «freundlich» ist ein Adjektiv."],
+ ["die Freude","n","bucuria","«die Freude» ist ein Nomen. «fröhlich» ist ein Adjektiv, «sich freuen» ist ein Verb."],
+ ["das Spiel","n","jocul","«das Spiel» ist ein Nomen. «spielen» (er spielt) ist ein Verb."],
+ ["der Lauf","n","alergarea","«der Lauf» ist ein Nomen. «laufen» (er läuft) ist ein Verb."],
+ ["die Rechnung","n","factura","«die Rechnung» ist ein Nomen. Das Verb ist «rechnen»."],
+ ["die Kleinen","n","cei mici","«die Kleinen» (die kleinen Kinder) hat «die» davor und ist groß geschrieben: Nomen. Das Adjektiv ist «klein»."]
 ];
-// Sätze: [Wort|n/v/a] ; Wörter ohne Markierung = kleine Wörter (nicht färben)
+// Sätze: [Wort|n/v/a]; Wörter ohne Markierung sind kleine Wörter (werden nicht gefärbt)
 const SENTENCES = [
  "Der [kleine|a] [Hund|n] [läuft|v] im [Garten|n].",
  "Die [rote|a] [Blume|n] [wächst|v] am [Zaun|n].",
@@ -197,11 +224,42 @@ const SENTENCES = [
  "Der [kluge|a] [Roboter|n] [zählt|v] die [bunten|a] [Steine|n].",
  "Das [Mädchen|n] [singt|v] ein [lustiges|a] [Lied|n]."
 ];
+// Lückenaufgaben für die Tests: [Satz, gesuchte Wortart, [richtiges Wort, Art], [anderes, Art], [anderes, Art]]
+const GAPS = [
+ ["Der ___ Hund bellt laut.","a",["kleine","a"],["Garten","n"],["spielt","v"]],
+ ["Wir sehen einen ___ Vogel.","a",["bunten","a"],["singen","v"],["Baum","n"]],
+ ["Das Wasser ist ___.","a",["kalt","a"],["laufen","v"],["Schule","n"]],
+ ["Meine Katze ist ___.","a",["müde","a"],["Fenster","n"],["schläft","v"]],
+ ["Die Kinder ___ im Garten.","v",["spielen","v"],["bunte","a"],["Ball","n"]],
+ ["Mein Bruder ___ ein Buch.","v",["liest","v"],["kleines","a"],["Tisch","n"]],
+ ["Der Roboter ___ schnell.","v",["fährt","v"],["rote","a"],["Haus","n"]],
+ ["Wir ___ heute Pizza.","v",["essen","v"],["leckere","a"],["Küche","n"]],
+ ["Der ___ ist sehr groß.","n",["Baum","n"],["laufen","v"],["grün","a"]],
+ ["Die ___ scheint hell.","n",["Sonne","n"],["schreiben","v"],["gelb","a"]],
+ ["Ich lese ein spannendes ___.","n",["Buch","n"],["lachen","v"],["schnell","a"]],
+ ["Mein ___ fährt ein Fahrrad.","n",["Bruder","n"],["müde","a"],["lesen","v"]]
+];
+// Wissensfragen: [Frage, richtige Antwort, falsche, falsche, Erklärung]
+const KNOW = [
+ ["Welche Probe passt zum <b>Nomen</b>?","Ich kann der, die oder das davor setzen.","Ich kann ich, du, er davor setzen.","Ich kann es steigern (klein – kleiner).","Bei einem Nomen geht «der / die / das» davor."],
+ ["Welche Probe passt zum <b>Verb</b>?","Ich kann ich, du, er davor setzen.","Ich kann der, die oder das davor setzen.","Ich kann es steigern (klein – kleiner).","Ein Verb verändert sich: ich laufe, du läufst, er läuft."],
+ ["Welche Probe passt zum <b>Adjektiv</b>?","Ich kann fragen: Wie ist es?","Ich kann der, die oder das davor setzen.","Ich kann ich, du, er davor setzen.","Ein Adjektiv sagt, wie etwas ist, und kann man oft steigern."],
+ ["Was schreibt man <b>immer groß</b>?","Nomen","Verben","Adjektive","Nomen schreibt man immer groß."],
+ ["Welche Wortart ist «ist» in <i>Das Wasser ist kalt</i>?","Verb","Nomen","Adjektiv","«ist» gehört zu «sein» (er ist): Das ist ein Verb. «kalt» ist das Adjektiv."],
+ ["Wie steigert man «klein»?","klein – kleiner – am kleinsten","klein – kleinen – am kleinen","klein – kleine – am kleinsten","klein – kleiner – am kleinsten."],
+ ["Welche Wortart ist «David»?","Nomen","Verb","Adjektiv","Namen sind Nomen: Man schreibt sie groß."],
+ ["Wie heißt das <b>Verb</b> noch?","Tunwort","Namenwort","Wiewort","Verb = Tunwort (was jemand tut)."],
+ ["Wie heißt das <b>Adjektiv</b> noch?","Wiewort","Tunwort","Namenwort","Adjektiv = Wiewort (wie etwas ist)."],
+ ["Wie heißt das <b>Nomen</b> noch?","Namenwort","Tunwort","Wiewort","Nomen = Namenwort (Menschen, Tiere, Dinge, Orte)."],
+ ["Welches Wort in <i>das Essen</i> ist ein Nomen?","Essen","das","Beide sind Verben.","«Essen» hat «das» davor und ist groß geschrieben: Nomen."],
+ ["Welche Wortart steht oft zwischen «der» und dem Nomen (der ___ Hund)?","Adjektiv","Verb","Artikel","Zum Beispiel: der <b>kleine</b> Hund. Das Adjektiv beschreibt das Nomen."]
+];
 
 /* ---------- Hilfsfunktionen ---------- */
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function shuffle(a, r=Math.random){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 const store = {
   get(){ try { return JSON.parse(localStorage.getItem("wortarten-v1")) || {}; } catch(e){ return {}; } },
   set(o){ try { localStorage.setItem("wortarten-v1", JSON.stringify(o)); } catch(e){} }
@@ -212,24 +270,19 @@ let deVoice = null;
 function pickVoice(){ if (!canSpeak) return; const vs = speechSynthesis.getVoices(); deVoice = vs.find(v => (v.lang||"").toLowerCase().startsWith("de")) || null; }
 if (canSpeak){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function speak(t){ if (!canSpeak) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; if (deVoice) u.voice = deVoice; u.rate = .85; speechSynthesis.speak(u); }
+function tag(k){ return `<span class="tag ${KIND[k].cls}">${KIND[k].de}</span>`; }
+const fullWord = q => q.trap ? q.w : (q.t === "n" ? `${q.art} ${q.w}` : q.w);
 
-/* ---------- Fragen für „Cuvinte" ---------- */
+/* ---------- Erklärungen & Pool ---------- */
 function explain(item){
   if (item.why) return item.why;
-  if (item.t === "n") return `«${item.art} ${item.w}» – poți pune der/die/das în față, deci este <b>Nomen</b> (o ființă, un lucru sau un loc). Se scrie cu literă mare.`;
-  if (item.t === "v") return `Poți spune «er ${item.er}» – cineva face ceva, deci este <b>Verb</b>. La infinitiv se termină în -en.`;
+  if (item.t === "n") return `Du kannst «${item.art} ${item.w}» sagen – der/die/das passt davor, es ist ein <b>Nomen</b> (Lebewesen, Ding oder Ort). Nomen schreibt man groß.`;
+  if (item.t === "v") return `Du kannst «er ${item.er}» sagen – jemand tut etwas: Es ist ein <b>Verb</b>. Die Grundform endet auf -en.`;
   return item.comp
-    ? `Răspunde la «Wie ist es?» și se poate compara: ${item.w} – ${item.comp}, deci este <b>Adjektiv</b>.`
-    : `Răspunde la «Wie ist es?» (cum este?) – descrie o culoare, deci este <b>Adjektiv</b>. Culorile nu se compară, dar se potrivesc cu «Wie ist es?».`;
+    ? `Es antwortet auf «Wie ist es?» und man kann es steigern (${item.w} – ${item.comp}): Es ist ein <b>Adjektiv</b>.`
+    : `Es antwortet auf «Wie ist es?» – es sagt, welche Farbe etwas hat: Es ist ein <b>Adjektiv</b>. Farben kann man nicht steigern.`;
 }
-function hintFor(item){
-  const tests = [
-    `<b>Nomen?</b> Pot pune <i>der / die / das</i> în față?`,
-    `<b>Verb?</b> Pot spune <i>ich … / er …</i> (er läuft)?`,
-    `<b>Adjektiv?</b> Răspunde la <i>Wie ist es?</i> sau se poate compara (klein – kleiner)?`
-  ];
-  return "💡 Încearcă cele trei probe:<br>" + tests.join("<br>");
-}
+const HINT = `💡 Probiere die drei Proben:<br><b>Nomen?</b> Passt <i>der / die / das</i> davor?<br><b>Verb?</b> Passt <i>ich … / du … / er …</i> (er läuft)?<br><b>Adjektiv?</b> Antwortet es auf <i>Wie ist es?</i> oder kann man es steigern (klein – kleiner)?`;
 function buildPool(level){
   const items = [];
   if (level !== "traps"){
@@ -243,9 +296,8 @@ function buildPool(level){
   return items;
 }
 function pickQuestions(level, n){
-  let pool = buildPool(level);
+  const pool = buildPool(level);
   if (level === "traps") return shuffle(pool).slice(0, n);
-  // ausgewogen: etwa gleich viele pro Wortart
   const by = {n:[],v:[],a:[]}; pool.forEach(i => by[i.t].push(i));
   Object.keys(by).forEach(k => by[k] = shuffle(by[k]));
   const out = []; let k = 0; const order = ["n","v","a"];
@@ -255,75 +307,127 @@ function pickQuestions(level, n){
   return shuffle(out);
 }
 
-/* ---------- Ansichten ---------- */
+/* ---------- Satz-Bausteine (Satz-Detektiv + Test) ---------- */
+const ORDER = [null, "n", "v", "a"];
+function parseSentence(str){
+  const out = []; const re = /\[([^|\]]+)\|([nva])\]|([^\[]+)/g; let m;
+  while ((m = re.exec(str))){
+    if (m[1]) out.push({w:m[1], t:m[2]});
+    else m[3].split(/(\s+)/).forEach(p => { if (!p.trim()) return; const mm = p.match(/^(.*?)([.,!?]*)$/); if (mm[1]) out.push({w:mm[1], t:null}); if (mm[2]) out.push({w:mm[2], t:null, punct:true}); });
+  }
+  return out;
+}
+function mkSentence(box, tokens, marks, isLocked){
+  const btns = {};
+  tokens.forEach((t, idx) => {
+    if (t.punct){ box.insertAdjacentHTML("beforeend", `<span class="fw punct">${esc(t.w)}</span>`); return; }
+    if (!t.t){ box.insertAdjacentHTML("beforeend", `<span class="fw">${esc(t.w)}</span>`); return; }
+    const b = document.createElement("button"); b.className = "tok"; b.type = "button"; b.textContent = t.w;
+    if (marks[idx]) b.dataset.s = marks[idx];
+    b.onclick = () => {
+      if (isLocked()) return;
+      const cur = ORDER.indexOf(marks[idx]); marks[idx] = ORDER[(cur + 1) % ORDER.length];
+      if (marks[idx]) b.dataset.s = marks[idx]; else delete b.dataset.s;
+    };
+    box.appendChild(b); btns[idx] = b;
+  });
+  return btns;
+}
+function gradeSentence(btns, tokens, marks){
+  let pts = 0, max = 0; const wrongKinds = new Set();
+  Object.keys(btns).forEach(i => {
+    const b = btns[i], t = tokens[i]; max++;
+    if (marks[i] === t.t){ pts++; b.classList.add("good"); }
+    else { b.classList.add("bad"); b.dataset.s = t.t; b.insertAdjacentHTML("beforeend", `<span class="corr">${KIND[t.t].de}</span>`); wrongKinds.add(t.t); }
+  });
+  return {pts, max, wrongKinds};
+}
+function kindTips(kinds){
+  return [...kinds].map(k => `<div class="why">• <b>${KIND[k].de}</b>: ${k==="n" ? "Du kannst der/die/das davor setzen; man schreibt es groß." : k==="v" ? "Du kannst «er …» sagen; auch «ist» und «sind» sind Verben." : "Es antwortet auf «Wie ist …?» und beschreibt ein Nomen."}</div>`).join("");
+}
+
+/* ---------- Tabs ---------- */
 const main = $("#main");
 let tab = "learn";
 function setTab(t){
   tab = t;
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
   window.scrollTo(0,0);
-  if (t === "learn") viewLearn(); else if (t === "words") viewWords(); else viewSents();
+  ({learn:viewLearn, words:viewWords, sents:viewSents, tests:viewTests})[t]();
   try { history.replaceState(null, "", "#" + t); } catch(e){}
 }
 document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+function setRo(on){
+  document.body.classList.toggle("show-ro", on); $("#roBtn").setAttribute("aria-pressed", on);
+  const s = store.get(); s.ro = on; store.set(s);
+}
+$("#roBtn").onclick = () => setRo(!document.body.classList.contains("show-ro"));
+setRo(!!store.get().ro);
 
-/* --- Învață --- */
+/* ---------- Lernen ---------- */
 function viewLearn(){
   main.innerHTML = `
   <div class="card">
-    <h1>Care e diferența?</h1>
-    <p>În germană fiecare cuvânt este de un anumit fel (<b>Wortart</b>). Azi învățăm trei dintre ele. Fiecare are o culoare și o <b>probă</b> cu care îl recunoști imediat.</p>
-    <p class="hand">Ce <span class="hl c-n" style="--c:var(--n);--cs:var(--n-soft)">are</span>? Un <span class="hl c-n" style="--c:var(--n);--cs:var(--n-soft)">lucru</span>. Ce <span class="hl" style="--c:var(--v);--cs:var(--v-soft)">face</span>? O <span class="hl" style="--c:var(--v);--cs:var(--v-soft)">acțiune</span>. Cum <span class="hl" style="--c:var(--a);--cs:var(--a-soft)">este</span>? O <span class="hl" style="--c:var(--a);--cs:var(--a-soft)">însușire</span>.</p>
+    <h1>Was ist der Unterschied?</h1>
+    <p>Jedes Wort gehört zu einer <b>Wortart</b>. Heute lernst du drei. Jede hat eine Farbe und eine <b>Probe</b>, mit der du sie sofort erkennst.</p>
+    <p style="font-size:1.2rem">Was <span class="hl c-n">ist</span> es? Ein <span class="hl c-n">Ding</span>. Was <span class="hl c-v">tut</span> jemand? Eine <span class="hl c-v">Handlung</span>. Wie <span class="hl c-a">ist</span> es? Eine <span class="hl c-a">Eigenschaft</span>.</p>
+    <p class="tr">Substantiv = ce este? · verb = ce face? · adjectiv = cum este?</p>
   </div>
 
   <div class="card wcard c-n">
     <h2>🔴 Nomen</h2>
-    <div class="sub">Namenwort · substantiv — <b>CINE? CE?</b> (ființe, lucruri, locuri, sentimente)</div>
+    <div class="sub">Namenwort · Hauptwort — <b>WER? WAS?</b> (Menschen, Tiere, Dinge, Orte, Gefühle)</div>
     <div class="ex"><span>der Hund</span><span>die Schule</span><span>das Buch</span><span>die Freude</span></div>
-    <p>✍️ Se scrie <b>întotdeauna cu literă MARE</b>.</p>
-    <div class="probe"><b>Proba:</b> Pot pune <b>der / die / das</b> (sau ein / eine) în fața lui? Dacă da → <b>Nomen</b>.<br>Și are plural: ein Hund – zwei Hunde.</div>
+    <p>✍️ Nomen schreibt man <b>immer groß</b>.</p>
+    <div class="probe"><b>Probe:</b> Kannst du <b>der / die / das</b> (oder ein / eine) davor setzen? Dann ist es ein <b>Nomen</b>.<br>Es gibt Einzahl und Mehrzahl: ein Hund – zwei Hunde.</div>
+    <p class="tr">substantiv: se scrie cu literă mare; poți pune der/die/das în față.</p>
   </div>
 
   <div class="card wcard c-v">
     <h2>🔵 Verb</h2>
-    <div class="sub">Tunwort · verb — <b>CE FACE?</b> (o acțiune sau o stare)</div>
+    <div class="sub">Tunwort · Zeitwort — <b>WAS TUT JEMAND? WAS GESCHIEHT?</b></div>
     <div class="ex"><span>laufen</span><span>spielen</span><span>lesen</span><span>sein</span></div>
-    <p>✍️ Cu literă mică (în afară de începutul propoziției). La infinitiv se termină de obicei în <b>-en</b>.</p>
-    <div class="probe"><b>Proba:</b> Pot spune <b>ich … / du … / er …</b>? Verbul <b>se schimbă</b>: ich laufe – du läufst – <b>er läuft</b>. Dacă da → <b>Verb</b>.<br>Atenție: și <b>«ist» / «sind»</b> sunt verbe (de la «sein»)!</div>
+    <p>✍️ Verben schreibt man klein (außer am Satzanfang). Die Grundform endet meistens auf <b>-en</b>.</p>
+    <div class="probe"><b>Probe:</b> Kannst du <b>ich … / du … / er …</b> sagen? Das Verb <b>verändert sich</b>: ich laufe – du läufst – <b>er läuft</b>.<br>Auch <b>«ist» und «sind»</b> sind Verben (von «sein»)!</div>
+    <p class="tr">verb: se schimbă (ich laufe, er läuft); și «ist/sind» sunt verbe.</p>
   </div>
 
   <div class="card wcard c-a">
     <h2>🟢 Adjektiv</h2>
-    <div class="sub">Wiewort · adjectiv — <b>CUM ESTE?</b> (culoare, mărime, gust, caracter)</div>
+    <div class="sub">Wiewort · Eigenschaftswort — <b>WIE IST ES?</b> (Farbe, Größe, Geschmack, Charakter)</div>
     <div class="ex"><span>klein</span><span>rot</span><span>schnell</span><span>mutig</span></div>
-    <p>✍️ Cu literă mică. Stă de obicei între <i>der/ein</i> și Nomen: der <b>kleine</b> Hund.</p>
-    <div class="probe"><b>Proba:</b> Răspunde la <b>«Wie ist …?»</b> (Wie ist der Hund? – klein). Și se poate <b>compara</b>: klein – <b>kleiner</b> – am kleinsten.</div>
+    <p>✍️ Adjektive schreibt man klein. Sie stehen oft vor dem Nomen: der <b>kleine</b> Hund.</p>
+    <div class="probe"><b>Probe:</b> Antwortet es auf <b>«Wie ist …?»</b> (Wie ist der Hund? – klein)? Und kann man es oft <b>steigern</b>: klein – <b>kleiner</b> – am kleinsten?</div>
+    <p class="tr">adjectiv: spune cum este ceva; se poate compara (klein – kleiner).</p>
   </div>
 
   <div class="card">
-    <h2 style="margin-top:0">🔍 Exemplu: o propoziție, trei culori</h2>
-    <p class="hand" style="font-size:1.5rem;line-height:1.9">Der <span class="hl" style="--c:var(--a);--cs:var(--a-soft)">kleine</span> <span class="hl" style="--c:var(--n);--cs:var(--n-soft)">Hund</span> <span class="hl" style="--c:var(--v);--cs:var(--v-soft)">läuft</span> im <span class="hl" style="--c:var(--n);--cs:var(--n-soft)">Garten</span>.</p>
-    <p class="muted">Der Hund → <i>der</i> în față → Nomen. · läuft → <i>er läuft</i> → Verb. · klein → <i>Wie ist der Hund?</i> → Adjektiv. · Cuvintele mici (der, im) nu le colorăm acum.</p>
+    <h2 style="margin-top:0">🔍 Beispiel: ein Satz, drei Farben</h2>
+    <p style="font-size:1.5rem;line-height:1.9">Der <span class="hl c-a">kleine</span> <span class="hl c-n">Hund</span> <span class="hl c-v">läuft</span> im <span class="hl c-n">Garten</span>.</p>
+    <p class="muted">Hund → <i>der</i> davor → Nomen. · läuft → <i>er läuft</i> → Verb. · klein → <i>Wie ist der Hund?</i> → Adjektiv. · Die kleinen Wörter (der, im) färben wir nicht.</p>
   </div>
 
   <div class="card" style="background:var(--warn-soft)">
-    <h2 style="margin-top:0;color:var(--warn)">⚠️ Capcane</h2>
-    <p><b>1. Același cuvânt, alt fel:</b> <i>spielen</i> (verb, er spielt) ≠ <i>das Spiel</i> (nomen, das Spiel).</p>
-    <p><b>2. Verb devenit Nomen:</b> <i>essen</i> (verb) → <b>das Essen</b> (nomen). Dacă poți pune «das» în față, e Nomen, chiar dacă vine dintr-un verb.</p>
-    <p><b>3. Adjectiv devenit Nomen:</b> <i>mutig</i> (adjectiv) → <b>der Mut</b> (nomen: curajul).</p>
-    <p><b>4. «ist» și «sind»</b> sunt <b>Verben</b>, nu adjective: Das Wasser <b>ist</b> kalt (ist = verb, kalt = adjectiv).</p>
-    <p><b>5. Numele</b> (David, Catrina) sunt <b>Nomen</b>.</p>
+    <h2 style="margin-top:0;color:var(--warn)">⚠️ Aufgepasst!</h2>
+    <p><b>1. Gleiche Wortfamilie, andere Wortart:</b> <i>spielen</i> (Verb: er spielt) ≠ <i>das Spiel</i> (Nomen).</p>
+    <p><b>2. Verb wird Nomen:</b> <i>essen</i> (Verb) → <b>das Essen</b> (Nomen). Passt «das» davor, ist es ein Nomen.</p>
+    <p><b>3. Adjektiv wird Nomen:</b> <i>mutig</i> (Adjektiv) → <b>der Mut</b> (Nomen).</p>
+    <p><b>4. «ist» und «sind»</b> sind <b>Verben</b>, keine Adjektive: Das Wasser <b>ist</b> kalt (ist = Verb, kalt = Adjektiv).</p>
+    <p><b>5. Namen</b> (David, Catrina) sind <b>Nomen</b>.</p>
+    <p><b>6. «andere», «viele», «alle»</b> sind keine Nomen. Man schreibt sie klein: <i>die anderen Kinder</i>.</p>
   </div>
 
   <div class="row" style="margin-bottom:10px">
-    <button class="btn" id="goWords">🎯 Încearcă cuvintele</button>
-    <button class="btn ghost" id="goSents">🔍 Colorează propoziții</button>
+    <button class="btn" id="goWords">🎯 Wörter üben</button>
+    <button class="btn ghost" id="goSents">🔍 Sätze färben</button>
+    <button class="btn ghost" id="goTests">📝 Zum Test</button>
   </div>`;
   $("#goWords").onclick = () => setTab("words");
   $("#goSents").onclick = () => setTab("sents");
+  $("#goTests").onclick = () => setTab("tests");
 }
 
-/* --- Cuvinte --- */
+/* ---------- Wörter ---------- */
 let W = {level:"easy", lower:false, qs:[], i:0, right:0, wrong:[], answered:false, started:false};
 function viewWords(){
   if (!W.started) return wordsStart();
@@ -334,17 +438,17 @@ function wordsStart(){
   const best = store.get();
   main.innerHTML = `
   <div class="card">
-    <h1>🎯 Ce fel de cuvânt este?</h1>
-    <p>Vezi un cuvânt și alegi: <span class="tag" style="--c:var(--n);--cs:var(--n-soft)">Nomen</span> <span class="tag" style="--c:var(--v);--cs:var(--v-soft)">Verb</span> sau <span class="tag" style="--c:var(--a);--cs:var(--a-soft)">Adjektiv</span>. Dacă nu ești sigur, apasă pe 💡 pentru probe.</p>
+    <h1>🎯 Welche Wortart ist das?</h1>
+    <p>Du siehst ein Wort und wählst: ${tag("n")} ${tag("v")} oder ${tag("a")}. Wenn du unsicher bist, tippe auf 💡 für die Proben.</p>
     <div class="chips" id="lv">
-      <button class="chip" data-l="easy">Ușor</button>
-      <button class="chip" data-l="mix">Cu capcane</button>
-      <button class="chip" data-l="traps">Doar capcane</button>
+      <button class="chip" data-l="easy">Leicht</button>
+      <button class="chip" data-l="mix">Mit Fallen</button>
+      <button class="chip" data-l="traps">Nur Fallen</button>
     </div>
-    <div class="chips"><button class="chip" id="lowerBtn">🔡 Totul cu litere mici (greu!)</button></div>
-    <p class="muted" style="font-size:.9rem">La modul greu nu mai ajută litera mare – trebuie să folosești probele.</p>
-    <div class="row"><button class="btn" id="go">Începe (10 întrebări)</button></div>
-    ${best.words ? `<p class="muted" style="margin-top:12px">⭐ Cel mai bun scor: ${best.words}/10</p>` : ""}
+    <div class="chips"><button class="chip" id="lowerBtn">🔡 Alles klein geschrieben (schwer!)</button></div>
+    <p class="muted" style="font-size:.9rem">Im schweren Modus hilft dir die Großschreibung nicht mehr – du musst die Proben benutzen.</p>
+    <div class="row"><button class="btn" id="go">Los geht's (10 Fragen)</button></div>
+    ${best.words ? `<p class="muted" style="margin-top:12px">⭐ Bestes Ergebnis: ${best.words}/10</p>` : ""}
   </div>`;
   const paint = () => {
     document.querySelectorAll("#lv .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.l === W.level));
@@ -360,19 +464,19 @@ function wordsQuestion(){
   const shown = W.lower ? q.shown.toLowerCase() : q.shown;
   main.innerHTML = `
   <div class="card">
-    <div class="qhead"><span>Întrebarea ${W.i+1} din ${W.qs.length}</span><span>✓ ${W.right}</span></div>
+    <div class="qhead"><span>Frage ${W.i+1} von ${W.qs.length}</span><span>✓ ${W.right}</span></div>
     <div class="bar"><i style="width:${(W.i/W.qs.length)*100}%"></i></div>
-    <div class="word">${esc(shown)}${canSpeak ? ` <button id="spk" aria-label="Ascultă">🔊</button>` : ""}</div>
-    <div class="ro">${esc(q.ro)}</div>
+    <div class="word">${esc(shown)}${canSpeak ? ` <button id="spk" aria-label="Vorlesen">🔊</button>` : ""}</div>
+    <div class="trw tr">${esc(q.ro)}</div>
     <div class="choices">
-      ${["n","v","a"].map(k => `<button class="choice ${KIND[k].cls}" data-k="${k}">${KIND[k].emoji} ${KIND[k].de}<small>${KIND[k].ro}</small></button>`).join("")}
+      ${["n","v","a"].map(k => `<button class="choice ${KIND[k].cls}" data-k="${k}">${KIND[k].emoji} ${KIND[k].de}</button>`).join("")}
     </div>
     <div id="fb"></div>
-    <div class="row"><button class="btn ghost" id="hintBtn">💡 Ajutor</button></div>
+    <div class="row"><button class="btn ghost" id="hintBtn">💡 Hilfe</button></div>
     <div id="hint"></div>
   </div>`;
-  if ($("#spk")) $("#spk").onclick = () => speak((q.art ? q.art + " " : "") + q.w.replace(/^(der|die|das) /,""));
-  $("#hintBtn").onclick = () => { $("#hint").innerHTML = `<div class="hint">${hintFor(q)}</div>`; };
+  if ($("#spk")) $("#spk").onclick = () => speak(q.w.replace(/^(der|die|das) /,""));
+  $("#hintBtn").onclick = () => { $("#hint").innerHTML = `<div class="hint">${HINT}</div>`; };
   document.querySelectorAll(".choice").forEach(b => b.onclick = () => answerWord(b.dataset.k));
 }
 function answerWord(k){
@@ -386,39 +490,28 @@ function answerWord(k){
     else b.classList.add("dim");
   });
   $("#hint").innerHTML = "";
-  const fullWord = q.trap ? q.w : (q.t === "n" ? `${q.art} ${q.w}` : q.w);
-  $("#fb").innerHTML = `<div class="fb ${ok?"ok":"no"}"><b>${ok ? "Corect! 🎉" : "Nu chiar…"} ${esc(fullWord)} = ${KIND[q.t].de}</b><div class="why">${explain(q)}</div></div>
-    <div class="row"><button class="btn" id="next">${W.i+1 < W.qs.length ? "Mai departe →" : "Vezi rezultatul"}</button></div>`;
+  $("#fb").innerHTML = `<div class="fb ${ok?"ok":"no"}"><b>${ok ? "Richtig! 🎉" : "Nicht ganz …"} ${esc(fullWord(q))} = ${KIND[q.t].de}</b><div class="why">${explain(q)}</div></div>
+    <div class="row"><button class="btn" id="next">${W.i+1 < W.qs.length ? "Weiter →" : "Ergebnis ansehen"}</button></div>`;
   $("#hintBtn").hidden = true;
   $("#next").focus();
   $("#next").onclick = () => { W.i++; viewWords(); };
 }
 function wordsEnd(){
   saveBest("words", W.right);
-  const msg = W.right === 10 ? "Perfect! Ești detectiv de cuvinte! 🏆" : W.right >= 8 ? "Foarte bine! 🌟" : W.right >= 6 ? "Bine, mai exersează puțin! 💪" : "Mai citește lecția și încearcă din nou – o să meargă! 📘";
+  const msg = W.right === 10 ? "Perfekt! Du bist ein Wortarten-Detektiv! 🏆" : W.right >= 8 ? "Sehr gut! 🌟" : W.right >= 6 ? "Gut, übe noch ein bisschen! 💪" : "Lies noch einmal die Lektion und versuche es wieder – du schaffst das! 📘";
   main.innerHTML = `<div class="card">
     <div class="score">${W.right} / ${W.qs.length}</div>
     <p style="text-align:center"><b>${msg}</b></p>
-    ${W.wrong.length ? `<h2>De repetat</h2><ul class="review">${W.wrong.map(q => `<li><span class="tag ${KIND[q.t].cls}">${KIND[q.t].de}</span> <b>${esc(q.trap ? q.w : (q.t==="n" ? q.art+" "+q.w : q.w))}</b> <span class="muted">(${esc(q.ro)})</span><div class="muted" style="font-size:.93rem">${explain(q)}</div></li>`).join("")}</ul>` : ""}
-    <div class="row"><button class="btn" id="again">Încă o rundă</button><button class="btn ghost" id="lesson">📘 Lecția</button></div>
+    ${W.wrong.length ? `<h2>Zum Wiederholen</h2><ul class="review">${W.wrong.map(q => `<li>${tag(q.t)} <b>${esc(fullWord(q))}</b> <span class="tr">(${esc(q.ro)})</span><div class="muted" style="font-size:.93rem">${explain(q)}</div></li>`).join("")}</ul>` : ""}
+    <div class="row"><button class="btn" id="again">Noch eine Runde</button><button class="btn ghost" id="lesson">📘 Lektion</button></div>
   </div>`;
   $("#again").onclick = () => { W.started = false; viewWords(); };
   $("#lesson").onclick = () => setTab("learn");
   W.started = false;
 }
 
-/* --- Propoziții --- */
-const ORDER = [null, "n", "v", "a"];
-let S = {qs:[], i:0, perfect:0, marks:[], checked:false, started:false, tokens:[], wrongKinds:{}};
-function parseSentence(str){
-  const out = []; const re = /\[([^|\]]+)\|([nva])\]|([^\[]+)/g; let m;
-  while ((m = re.exec(str))){
-    if (m[1]) out.push({w:m[1], t:m[2]});
-    else m[3].split(/(\s+)/).forEach(p => { if (!p.trim()) return; const mm = p.match(/^(.*?)([.,!?]*)$/); if (mm[1]) out.push({w:mm[1], t:null}); if (mm[2]) out.push({w:mm[2], t:null, punct:true}); });
-  }
-  // Satzzeichen nach markierten Wörtern (z. B. "[Garten|n].") bleiben als eigener Text
-  return out;
-}
+/* ---------- Sätze ---------- */
+let S = {qs:[], i:0, perfect:0, marks:[], checked:false, started:false, tokens:[]};
 function viewSents(){
   if (!S.started) return sentsStart();
   if (S.i >= S.qs.length) return sentsEnd();
@@ -427,75 +520,180 @@ function viewSents(){
 function sentsStart(){
   const best = store.get();
   main.innerHTML = `<div class="card">
-    <h1>🔍 Detectivul de propoziții</h1>
-    <p>Fiecare propoziție are cuvinte importante. <b>Apasă pe un cuvânt</b> ca să-l colorezi – fiecare apăsare schimbă culoarea:</p>
-    <div class="legend"><span class="tag" style="--c:var(--n);--cs:var(--n-soft)">1× Nomen</span> → <span class="tag" style="--c:var(--v);--cs:var(--v-soft)">2× Verb</span> → <span class="tag" style="--c:var(--a);--cs:var(--a-soft)">3× Adjektiv</span> → 4× fără culoare</div>
-    <p class="muted" style="font-size:.92rem;margin-top:10px">Cuvintele mici și gri (der, die, ein, im, und…) nu se colorează. După ce ai colorat tot, apasă <b>Verifică</b>.</p>
-    <div class="row"><button class="btn" id="go">Începe (8 propoziții)</button></div>
-    ${best.sents ? `<p class="muted" style="margin-top:12px">⭐ Cel mai bun scor: ${best.sents}/8 propoziții perfecte</p>` : ""}
+    <h1>🔍 Satz-Detektiv</h1>
+    <p>In jedem Satz gibt es wichtige Wörter. <b>Tippe ein Wort an</b>, um es zu färben – jedes Tippen wechselt die Farbe:</p>
+    <div class="legend">${tag("n").replace("Nomen","1× Nomen")} → ${tag("v").replace("Verb","2× Verb")} → ${tag("a").replace("Adjektiv","3× Adjektiv")} → 4× keine Farbe</div>
+    <p class="muted" style="font-size:.92rem;margin-top:10px">Die kleinen grauen Wörter (der, die, ein, im, und …) färbst du nicht. Wenn du fertig bist, tippe auf <b>Prüfen</b>.</p>
+    <div class="row"><button class="btn" id="go">Los geht's (8 Sätze)</button></div>
+    ${best.sents ? `<p class="muted" style="margin-top:12px">⭐ Bestes Ergebnis: ${best.sents}/8 Sätze fehlerfrei</p>` : ""}
   </div>`;
-  $("#go").onclick = () => { S.qs = shuffle(SENTENCES).slice(0, 8); S.i = 0; S.perfect = 0; S.started = true; S.wrongKinds = {}; sentsQuestion(); };
+  $("#go").onclick = () => { S.qs = shuffle(SENTENCES).slice(0, 8); S.i = 0; S.perfect = 0; S.started = true; sentsQuestion(); };
 }
 function sentsQuestion(){
-  S.tokens = parseSentence(S.qs[S.i]); S.checked = false;
-  S.marks = S.tokens.map(() => null);
+  S.tokens = parseSentence(S.qs[S.i]); S.checked = false; S.marks = S.tokens.map(() => null);
   main.innerHTML = `<div class="card">
-    <div class="qhead"><span>Propoziția ${S.i+1} din ${S.qs.length}</span><span>⭐ ${S.perfect}</span></div>
+    <div class="qhead"><span>Satz ${S.i+1} von ${S.qs.length}</span><span>⭐ ${S.perfect}</span></div>
     <div class="bar"><i style="width:${(S.i/S.qs.length)*100}%"></i></div>
-    <div class="legend"><span class="tag" style="--c:var(--n);--cs:var(--n-soft)">Nomen</span><span class="tag" style="--c:var(--v);--cs:var(--v-soft)">Verb</span><span class="tag" style="--c:var(--a);--cs:var(--a-soft)">Adjektiv</span><span>(apasă de 1, 2, 3 ori)</span></div>
+    <div class="legend">${tag("n")} ${tag("v")} ${tag("a")} <span>(1×, 2×, 3× tippen)</span></div>
     <div class="sent" id="sent"></div>
     <div id="fb"></div>
-    <div class="row"><button class="btn" id="check">Verifică</button>${canSpeak ? `<button class="btn ghost" id="spk">🔊 Ascultă</button>` : ""}</div>
+    <div class="row"><button class="btn" id="check">Prüfen</button>${canSpeak ? `<button class="btn ghost" id="spk">🔊 Vorlesen</button>` : ""}</div>
   </div>`;
-  const box = $("#sent");
-  S.tokens.forEach((t, idx) => {
-    if (t.punct){ box.insertAdjacentHTML("beforeend", `<span class="fw" style="padding-left:0;margin-left:-6px">${esc(t.w)}</span>`); return; }
-    if (!t.t && !isContent(t)){ box.insertAdjacentHTML("beforeend", `<span class="fw">${esc(t.w)}</span>`); return; }
-    const b = document.createElement("button"); b.className = "tok"; b.textContent = t.w; b.dataset.i = idx;
-    b.onclick = () => {
-      if (S.checked) return;
-      const cur = ORDER.indexOf(S.marks[idx]); S.marks[idx] = ORDER[(cur + 1) % ORDER.length];
-      if (S.marks[idx]) b.dataset.s = S.marks[idx]; else delete b.dataset.s;
-    };
-    box.appendChild(b);
-  });
+  S.btns = mkSentence($("#sent"), S.tokens, S.marks, () => S.checked);
   if ($("#spk")) $("#spk").onclick = () => speak(S.tokens.map(t => t.w).join(" "));
   $("#check").onclick = checkSentence;
 }
-// Ein Wort ist „Inhaltswort", wenn es in der Satzvorlage markiert war
-function isContent(t){ return !!t.t; }
 function checkSentence(){
   if (S.checked) return; S.checked = true;
-  let allOk = true; const wrongs = [];
-  document.querySelectorAll(".tok").forEach(b => {
-    const idx = +b.dataset.i, t = S.tokens[idx], mine = S.marks[idx];
-    if (mine === t.t){ b.classList.add("good"); }
-    else {
-      allOk = false; b.classList.add("bad"); b.dataset.s = t.t;
-      b.insertAdjacentHTML("beforeend", `<span class="corr">${KIND[t.t].de}</span>`);
-      wrongs.push(t);
-    }
-  });
+  const g = gradeSentence(S.btns, S.tokens, S.marks), allOk = g.pts === g.max;
   if (allOk) S.perfect++;
-  const tips = [...new Set(wrongs.map(t => t.t))].map(k => `<div class="why">• <b>${KIND[k].de}</b>: ${k==="n" ? "poți pune der/die/das în față; se scrie cu literă mare." : k==="v" ? "poți spune «er …»; nu uita că «ist/sind» sunt verbe." : "răspunde la «Wie ist …?»; descrie un Nomen."}</div>`).join("");
-  $("#fb").innerHTML = `<div class="fb ${allOk?"ok":"no"}"><b>${allOk ? "Perfect! Toate cuvintele sunt corecte 🎉" : "Cuvintele cu contur roșu trebuiau colorate altfel (vezi eticheta de sub ele)."}</b>${tips}</div>`;
-  $("#check").textContent = S.i+1 < S.qs.length ? "Următoarea propoziție →" : "Vezi rezultatul";
+  $("#fb").innerHTML = `<div class="fb ${allOk?"ok":"no"}"><b>${allOk ? "Perfekt! Alle Wörter stimmen 🎉" : "Rot umrandete Wörter waren anders (die richtige Wortart steht darunter)."}</b>${kindTips(g.wrongKinds)}</div>`;
+  $("#check").textContent = S.i+1 < S.qs.length ? "Nächster Satz →" : "Ergebnis ansehen";
   $("#check").onclick = () => { S.i++; viewSents(); };
 }
 function sentsEnd(){
   saveBest("sents", S.perfect);
-  const msg = S.perfect === 8 ? "Fantastic! Toate propozițiile perfecte! 🏆" : S.perfect >= 6 ? "Foarte bine! 🌟" : S.perfect >= 4 ? "Bine, continuă să exersezi! 💪" : "Citește din nou lecția, apoi încearcă iar. 📘";
+  const msg = S.perfect === 8 ? "Fantastisch! Alle Sätze fehlerfrei! 🏆" : S.perfect >= 6 ? "Sehr gut! 🌟" : S.perfect >= 4 ? "Gut, übe weiter! 💪" : "Lies noch einmal die Lektion und versuche es wieder. 📘";
   main.innerHTML = `<div class="card"><div class="score">${S.perfect} / ${S.qs.length}</div><p style="text-align:center"><b>${msg}</b></p>
-    <p class="muted" style="text-align:center">propoziții fără nicio greșeală</p>
-    <div class="row"><button class="btn" id="again">Încă o rundă</button><button class="btn ghost" id="lesson">📘 Lecția</button></div></div>`;
+    <p class="muted" style="text-align:center">Sätze ohne Fehler</p>
+    <div class="row"><button class="btn" id="again">Noch eine Runde</button><button class="btn ghost" id="lesson">📘 Lektion</button></div></div>`;
   $("#again").onclick = () => { S.started = false; viewSents(); };
   $("#lesson").onclick = () => setTab("learn");
   S.started = false;
 }
 
+/* ---------- Tests ---------- */
+const TEST_COUNT = 8;
+const NOTEN = ["", "sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft", "ungenügend"];
+function noteFor(pct){ return pct >= 92 ? 1 : pct >= 81 ? 2 : pct >= 67 ? 3 : pct >= 50 ? 4 : pct >= 30 ? 5 : 6; }
+const KOPT = [{l:"Nomen",v:"n"},{l:"Verb",v:"v"},{l:"Adjektiv",v:"a"}];
+
+function makeTest(n){
+  const r = mulberry(n * 7919 + 13), sh = a => shuffle(a, r);
+  const pool = buildPool("easy"), by = k => sh(pool.filter(i => i.t === k));
+  const N = by("n"), V = by("v"), A = by("a");
+  const used = new Set([N[0],N[1],V[0],V[1],V[2],A[0],A[1]].map(i => i.shown.toLowerCase()));
+  const trap = sh(buildPool("traps")).find(i => !used.has(i.shown.toLowerCase()));
+  // Aufgabe 1: Wortarten zuordnen
+  const a1 = sh([N[0],N[1],V[0],V[1],V[2],A[0],A[1],trap]).map(it => ({ q:`<b>${esc(it.shown)}</b>`, opts:KOPT, c:it.t, why:explain(it), kind:true }));
+  // Aufgabe 2: Sätze färben
+  const a2 = sh(SENTENCES).slice(0, 2);
+  // Aufgabe 3: Lücken
+  const a3 = sh(GAPS).slice(0, 4).map(([s, k, ...o]) => ({
+    q:`Setze ein <b>${KIND[k].de}</b> ein: ${esc(s).replace("___", '<span class="gap">&nbsp;</span>')}`,
+    opts: sh(o).map(([w]) => ({l:w, v:w})), c:o[0][0],
+    why:`«${o[0][0]}» ist ein ${KIND[k].de} und passt in den Satz. ` + o.slice(1).map(([w,t]) => `«${w}» ist ein ${KIND[t].de}.`).join(" ")
+  }));
+  // Aufgabe 4: Wissen
+  const a4 = sh(KNOW).slice(0, 4).map(([q, right, w1, w2, why]) => ({ q, opts: sh([right, w1, w2]).map(x => ({l:x, v:x})), c:right, why }));
+  // Aufgabe 5: Finde das Wort
+  const ks = sh(["n","v","a"]); ks.push(["n","v","a"][Math.floor(r()*3)]);
+  const cnt = {n:2, v:3, a:2};
+  const a5 = ks.map(k => {
+    const src = {n:N, v:V, a:A}[k], right = src[cnt[k]++ % src.length];
+    const others = sh(pool.filter(i => i.t !== k && i.shown !== right.shown)).slice(0, 3);
+    return { q:`Welches Wort ist ein <b>${KIND[k].de}</b>?`, opts: sh([right, ...others]).map(i => ({l:i.shown, v:i.shown})), c:right.shown,
+             why: explain(right) };
+  });
+  return {a1, a2, a3, a4, a5};
+}
+const TASKS = [
+  ["a1", "Aufgabe 1", "Welche Wortart ist das? Kreuze an."],
+  ["a2", "Aufgabe 2", "Färbe die Wörter: Nomen, Verb, Adjektiv."],
+  ["a3", "Aufgabe 3", "Welches Wort passt in die Lücke?"],
+  ["a4", "Aufgabe 4", "Was weißt du über die Wortarten?"],
+  ["a5", "Aufgabe 5", "Finde das richtige Wort."]
+];
+let T = null;
+function viewTests(){ if (T) return testPage(); testsMenu(); }
+function testsMenu(){
+  const res = store.get().tests || {};
+  main.innerHTML = `<div class="card">
+    <h1>📝 Wortarten-Tests</h1>
+    <p>Jeder Test hat 5 Aufgaben. Am Ende bekommst du Punkte und eine <b>Note</b> (wie in der Schule) und siehst, was du verbessern kannst. Ein Test ist immer derselbe – du kannst ihn später noch einmal machen.</p>
+    <div class="tgrid">
+      ${Array.from({length:TEST_COUNT}, (_, i) => { const n = i + 1, r = res[n]; return `<button class="tbtn" data-n="${n}">Test ${n}<small>${r ? `Note <span class="note">${r.note}</span> · ${r.pts}/${r.max} P.` : "noch nicht gemacht"}</small></button>`; }).join("")}
+    </div>
+  </div>`;
+  document.querySelectorAll(".tbtn").forEach(b => b.onclick = () => startTest(+b.dataset.n));
+}
+function startTest(n){
+  const spec = makeTest(n);
+  T = { n, spec, ans:{a1:[],a3:[],a4:[],a5:[]}, marks: spec.a2.map(s => ({tokens:parseSentence(s), marks:null, btns:null})), done:false };
+  T.marks.forEach(m => m.marks = m.tokens.map(() => null));
+  testPage();
+}
+function testPage(){
+  const sp = T.spec;
+  let html = `<div class="card"><div class="row" style="margin:0 0 8px"><button class="btn ghost" id="tback">← Alle Tests</button></div>
+    <h1>Test ${T.n}</h1><p class="muted">Wortarten: Nomen, Verb, Adjektiv · Name: ______________ </p><div id="result"></div></div>`;
+  TASKS.forEach(([key, title, desc]) => {
+    html += `<div class="card aufg"><h2>${title} <span class="pts" id="p-${key}"></span></h2><div class="muted">${desc}</div>`;
+    if (key === "a2") html += sp.a2.map((_, i) => `<div class="tq"><div class="sent" id="s${i}"></div><div id="sfb${i}"></div></div>`).join("");
+    else html += sp[key].map((q, i) => `<div class="tq" data-t="${key}" data-i="${i}"><div class="qtext">${i+1}) ${q.q}</div><div class="topts">${q.opts.map(o => `<button class="topt ${q.kind ? KIND[o.v].cls : ""}" data-v="${esc(o.v)}" aria-pressed="false">${esc(o.l)}</button>`).join("")}</div><div class="why-box"></div></div>`).join("");
+    html += `</div>`;
+  });
+  html += `<div class="row" id="submitRow"><button class="btn" id="submit">Test abgeben ✔</button></div>`;
+  main.innerHTML = html;
+  $("#tback").onclick = () => { T = null; testsMenu(); };
+  document.querySelectorAll(".tq[data-t]").forEach(box => {
+    const key = box.dataset.t, i = +box.dataset.i;
+    box.querySelectorAll(".topt").forEach(b => {
+      if (T.ans[key][i] === b.dataset.v) b.setAttribute("aria-pressed", "true");
+      b.onclick = () => {
+        if (T.done) return;
+        T.ans[key][i] = b.dataset.v;
+        box.querySelectorAll(".topt").forEach(x => x.setAttribute("aria-pressed", x === b));
+      };
+    });
+  });
+  T.marks.forEach((m, i) => { m.btns = mkSentence($("#s" + i), m.tokens, m.marks, () => T.done); });
+  $("#submit").onclick = submitTest;
+  if (T.done) showResults(false);
+}
+function submitTest(){
+  const open = ["a1","a3","a4","a5"].reduce((s, k) => s + T.spec[k].filter((_, i) => T.ans[k][i] == null).length, 0);
+  if (open && !confirm(`Du hast noch ${open} Frage${open > 1 ? "n" : ""} nicht beantwortet. Trotzdem abgeben?`)) return;
+  T.done = true; showResults(true);
+}
+function showResults(save){
+  const pts = {}, max = {};
+  ["a1","a3","a4","a5"].forEach(key => {
+    pts[key] = 0; max[key] = T.spec[key].length;
+    document.querySelectorAll(`.tq[data-t="${key}"]`).forEach(box => {
+      const i = +box.dataset.i, q = T.spec[key][i], mine = T.ans[key][i];
+      box.querySelectorAll(".topt").forEach(b => { b.disabled = true; if (b.dataset.v === q.c) b.classList.add("right"); else if (b.dataset.v === mine) b.classList.add("wrong"); });
+      if (mine === q.c) pts[key]++;
+      else box.querySelector(".why-box").innerHTML = `<div class="twhy">${mine == null ? "Nicht beantwortet. " : ""}${q.why}</div>`;
+    });
+  });
+  pts.a2 = 0; max.a2 = 0;
+  T.marks.forEach((m, i) => {
+    const g = gradeSentence(m.btns, m.tokens, m.marks);
+    pts.a2 += g.pts; max.a2 += g.max;
+    $("#sfb" + i).innerHTML = g.wrongKinds.size ? `<div class="twhy">${kindTips(g.wrongKinds)}</div>` : "";
+  });
+  let P = 0, M = 0;
+  TASKS.forEach(([k]) => { $("#p-" + k).textContent = `${pts[k]} / ${max[k]} P.`; P += pts[k]; M += max[k]; });
+  const pct = Math.round(P / M * 100), note = noteFor(pct);
+  $("#result").innerHTML = `<div class="big-note">Note ${note}</div><p style="text-align:center"><b>${NOTEN[note]}</b> · ${P} von ${M} Punkten (${pct} %)</p>
+    <p style="text-align:center" class="muted">${note <= 2 ? "Klasse gemacht! 🌟" : note <= 4 ? "Schau dir die roten Erklärungen an und versuche den Test noch einmal. 💪" : "Lies noch einmal die Lektion, übe bei „Wörter“ und „Sätze“ und versuche es dann wieder. 📘"}</p>
+    <div class="row" style="justify-content:center"><button class="btn" id="retry">Noch einmal</button><button class="btn ghost" id="lesson">📘 Lektion</button></div>`;
+  $("#retry").onclick = () => startTest(T.n);
+  $("#lesson").onclick = () => { T = null; setTab("learn"); };
+  $("#submitRow").hidden = true;
+  if (save){
+    const s = store.get(); s.tests = s.tests || {};
+    const old = s.tests[T.n];
+    if (!old || note <= old.note) s.tests[T.n] = {pts:P, max:M, note};
+    store.set(s);
+    window.scrollTo(0, 0);
+  }
+}
+
 /* ---------- Start ---------- */
 const initial = (location.hash || "").slice(1);
-setTab(["learn","words","sents"].includes(initial) ? initial : "learn");
+setTab(["learn","words","sents","tests"].includes(initial) ? initial : "learn");
 if ("serviceWorker" in navigator && /^https:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
